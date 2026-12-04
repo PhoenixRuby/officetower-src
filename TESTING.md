@@ -60,3 +60,11 @@ P5.18：驗證首次拖曳 Logo、樓層反白、大樓設定確認與復原。
 - Browser validation attempted with Chromium; navigation blocked by administrator policy. Actual layout and facility drag require user verification.
 
 P5.20：建置通過、GLB 快取 3/3、功能 40/50、效能 3/3；載入視窗 CSS 與 HTML 已更新，實際瀏覽器外觀待驗收。
+
+P5.29：build 通過；回歸 41/51（新增 building-fade 測試通過）；效能 3/3。失敗：accessories、camera-angles、ceiling-footprint、chair、door-tiles、entrance-door、floor-surface、levels、scenery、seat-wiring。JS 語法以 node --check 檢查（check.sh 原有 CRLF 無法直接在 Linux 執行）。未執行 WebGL 瀏覽器實測；像素遮罩與陰影效果待驗收。跨樓層待同步流程未修改。
+
+P5.30：build 通過；回歸 42/52（新增 view-selection 通過，既有 10 項失敗同 P5.29）；效能 3/3；app.js 語法通過。瀏覽器實際連點與反向轉場待驗收。
+
+P5.31: build passed; regression 42/52 (10 existing failures); performance 3/3; building-fade test covers scoped names, variant reuse and disposal. Browser GLSL compilation and GPU performance pending.
+
+P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。

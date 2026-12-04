@@ -97,3 +97,19 @@ P5.18：floor-dialogs.js 管理大樓起始及總樓層；home-logo.js 提供 pr
 - P5.19: `layout/floor-dialogs.js` + `css/floor-dialogs.css` own compact building settings and live floor mapping. `layout/editor.js` retains cross-floor facility tool state and pointer handling; `layout/levels.js` retains shared placement validation.
 
 - 載入辦公室：`layout/loading-progress.js` 管理進度；`src/css/loading-progress.css` 管理緊湊版型及跨瀏覽器進度條；使用 `assets/project-building.png`。
+
+- P5.21：平面配置左右捲軸共用 `src/css/theme.css` 的 `#editor :is(.editor-sidebar,.editor-right)`。
+
+- P5.26：app.js 初次場景建模分批回報，layout/loading-progress.js 與 css/loading-progress.css 固定載入 UI；一般配置更新維持同步。Pending Approval。
+
+
+P5.27：首頁恢復 office-layout 指定專案、記錄各專案樓層；模式轉場改用已渲染畫格累計時間，反向切換延續透明度。Pending Approval；瀏覽器待驗證。
+
+
+P5.28：同樓層鏡頭定位插值（camera.js / app.js），Pending Approval；瀏覽器待驗證。
+
+P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步屋頂、樓層與陰影；600ms 期間更新陰影，結束恢復原材質。Pending Approval。
+
+P5.30：app.js selectView(target) 統一四個觀看模式按鈕；mode() 保留原轉場與初始化流程。
+
+P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。

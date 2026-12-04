@@ -30,8 +30,8 @@ import {autoCeiling} from "./ceiling-layout.js";
 import {ceilingObstacleRects,clippedCeilingCells,ceilingKind,ceilingGridColor,defaultCeilingGridColor} from '../environment/ceiling.js?v=63.2.65';
 import {isDirectional,ends,joinedEnds,snapEdge,hitEdge,overlap,windowParts,exteriorSide,cutsFloor,flipBoundary,rotateBoundary} from './edges.js';
 import {point,rects,valid,snap,limits,equipmentSizes} from './geometry.js';import {uid,validate,all,save,remove,download} from '../storage/layouts.js?v=63.2.65';
-export async function editor(apply,openSeat,initHomeLogo,viewPlaceholder,showDepartments,setSkyBlend,editorManager,captureThumbnail){const $=s=>document.querySelector(s),dlg=$('#editor'),cv=$('#plan'),ctx=cv.getContext('2d');let current=null,draft,selected,undo=[],redo=[],drag=null,scale=48,ox=0,oy=0;const copy=value=>structuredClone(value);const planCeilingCells=()=>draft.ceilingRegions?regionCells(draft.ceilingRegions,effectiveFootprint(draft),draft.edges,draft.otherFloors?.some(f=>f.level>draft.level)?(draft.verticals??[]).map(verticalRect):[],clippedCeilingCells):clippedCeilingCells(draft.edges,draft.ceilingPosition,draft.ceilingSize,effectiveFootprint(draft),draft.otherFloors?.some(f=>f.level>draft.level)?(draft.verticals??[]).map(verticalRect):[]);let records=[];const msg=t=>$('#editor-msg').textContent=t;async function refresh(){records=await all();$('#layouts').replaceChildren(...records.map(r=>new Option(r.name,r.id)));$('#layouts').value=current?.id??'';$('#layout-name').value=current?.name??''}const sceneFloor=$('#scene-floor');
-let activeFloor=0;
+export async function editor(apply,openSeat,initHomeLogo,focusExteriorFloor,showDepartments,setSkyBlend,editorManager,captureThumbnail){const $=s=>document.querySelector(s),dlg=$('#editor'),cv=$('#plan'),ctx=cv.getContext('2d');let current=null,draft,selected,undo=[],redo=[],drag=null,scale=48,ox=0,oy=0;const copy=value=>structuredClone(value);const planCeilingCells=()=>draft.ceilingRegions?regionCells(draft.ceilingRegions,effectiveFootprint(draft),draft.edges,draft.otherFloors?.some(f=>f.level>draft.level)?(draft.verticals??[]).map(verticalRect):[],clippedCeilingCells):clippedCeilingCells(draft.edges,draft.ceilingPosition,draft.ceilingSize,effectiveFootprint(draft),draft.otherFloors?.some(f=>f.level>draft.level)?(draft.verticals??[]).map(verticalRect):[]);let records=[];const msg=t=>$('#editor-msg').textContent=t;async function refresh(){records=await all();$('#layouts').replaceChildren(...records.map(r=>new Option(r.name,r.id)));$('#layouts').value=current?.id??'';$('#layout-name').value=current?.name??''}const sceneFloor=$('#scene-floor');
+let activeFloor=0,renderedFloor=0;
 let skyMode='auto';try{skyMode=localStorage.getItem('office-sky-mode')||'auto'}catch{}
 const localBlend=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;return h<5||h>=19?1:h<7?(7-h)/2:h<17?0:(h-17)/2};
 const localSky=()=>localBlend()>=.5?'night':'day';
@@ -53,23 +53,24 @@ async function changeSky(mode){if(!current)return;skyMode=mode;try{localStorage.
 for(const b of skyMenu.querySelectorAll('[data-sky-mode]'))b.onclick=()=>{closeSky();changeSky(b.dataset.skyMode)};
 function checkSky(){if(current&&skyMode==='auto'&&!document.querySelector('dialog[open]')){const sky=localSky();current.sky=sky;for(const f of current.upperFloors??[])f.sky=sky;setSkyBlend?.(blendTarget(),true,()=>syncSkyUI(sky));}}
 setInterval(checkSky,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSky()});
-function showFloor(level,arrival,openRegions=false,preserveCamera=false,skipCapture=false){
+function showFloor(level,arrival,openRegions=false,preserveCamera=false,skipCapture=false,navigation=false){
   const floors=floorsOf(current), floor=floors.find(f=>f.level===level)??floors[0];
-  if(!skipCapture&&floor.level!==activeFloor&&sceneFloor.options.length){const row=records.find(r=>r.id===current.id),oldLevel=activeFloor;if(row&&!row.floorThumbnails?.[oldLevel]){try{const image=captureThumbnail?.();if(image){row.floorThumbnails={...row.floorThumbnails,[oldLevel]:image};saveThumbnail(current.id,image,row.updatedAt,oldLevel).catch(console.warn)}}catch(e){console.warn('樓層縮圖拍攝失敗',e)}}}
-  activeFloor=floor.level;
+  let syncFloor,buildResult;const cameraOnly=navigation&&focusExteriorFloor?.(floor.level,()=>syncFloor());
+  if(!cameraOnly&&!skipCapture&&floor.level!==activeFloor&&sceneFloor.options.length){const row=records.find(r=>r.id===current.id),oldLevel=activeFloor;if(row&&!row.floorThumbnails?.[oldLevel]){try{const image=captureThumbnail?.();if(image){row.floorThumbnails={...row.floorThumbnails,[oldLevel]:image};saveThumbnail(current.id,image,row.updatedAt,oldLevel).catch(console.warn)}}catch(e){console.warn('樓層縮圖拍攝失敗',e)}}}
+  activeFloor=floor.level;try{localStorage.setItem("office-last-floor:"+current.id,String(activeFloor))}catch{}
   sceneFloor.replaceChildren(...floors.map(f=>new Option(`${f.level+(current.buildingSettings?.first??1)}F`,f.level)));
   sceneFloor.value=activeFloor;
   const first=current.buildingSettings?.first??1,total=current.buildingSettings?.total??floors.length;
   $('#scene-level').hidden=false;
-  const nav=$('#floor-nav');nav.replaceChildren();$('#scene-level').querySelector('.department-nav')?.remove();for(let n=total;n>=1;n--){const level=n-first,b=document.createElement('button');b.textContent=`${n}F`;b.setAttribute('aria-pressed',String(level===activeFloor));const configured=floors.some(f=>f.level===level);b.dataset.configured=String(configured);b.title=configured?'已配置樓層':'未配置樓層';b.disabled=!configured;if(configured)b.onclick=()=>showFloor(level,undefined,true);nav.append(b)}
+  const nav=$('#floor-nav');nav.replaceChildren();$('#scene-level').querySelector('.department-nav')?.remove();for(let n=total;n>=1;n--){const level=n-first,b=document.createElement('button');b.textContent=`${n}F`;b.setAttribute('aria-pressed',String(level===activeFloor));const configured=floors.some(f=>f.level===level);b.dataset.configured=String(configured);b.title=configured?'已配置樓層':'未配置樓層';b.disabled=!configured;if(configured)b.onclick=()=>showFloor(level,undefined,true,false,false,true);nav.append(b)}
   if(['auto','day','night'].includes(skyMode)){const sky=skyMode==='auto'?localSky():skyMode;current.sky=sky;for(const f of current.upperFloors??[])f.sky=sky;for(const f of floors)f.sky=sky;}
   syncSkyUI(floor.sky);
   const target=activeFloor===0?current:current.upperFloors.find(f=>f.level===activeFloor);Object.assign(target,normalizeLighting(target));Object.assign(floor,normalizeLighting(target));
   const toggleLight=async(id,value,type)=>{for(const c of target.lightCircuits)if((id===null&&(type?circuitType(c)===type:circuitType(c)!=='ac'))||c.id===id)c.on=value??!c.on;target.lightsOff=target.lightCircuits.filter(c=>c.type!=='ac').every(c=>!c.on);showFloor(activeFloor,undefined,true,true);await save(current)};
 
-  apply(floor.objects,floor.edges,floor,{floors,buildingSettings:current.buildingSettings,level:activeFloor,verticals:current.verticals??[],arrival,
-    travel:showFloor,toggleLight,preserveCamera});
-  setSkyBlend?.(blendTarget(),false,()=>syncSkyUI(floor.sky));
+  syncFloor=()=>{renderedFloor=floor.level;return apply(floor.objects,floor.edges,floor,{floors,buildingSettings:current.buildingSettings,level:floor.level,verticals:current.verticals??[],arrival,
+    travel:showFloor,toggleLight,preserveCamera});};if(!cameraOnly)buildResult=syncFloor();
+  const finish=()=>{if(!cameraOnly)setSkyBlend?.(blendTarget(),false,()=>syncSkyUI(floor.sky));
   showDepartments?.([],{});if(true){floor.departments??=[];
     const host=$('#scene-level'),anchor=[...nav.children].find(b=>b.getAttribute('aria-pressed')==='true');
     const panel=document.createElement('div');panel.className='department-nav';
@@ -82,12 +83,13 @@ function showFloor(level,arrival,openRegions=false,preserveCamera=false,skipCapt
     const place=()=>{if(!panel.isConnected||panel.hidden)return;const h=host.getBoundingClientRect(),r=anchor.getBoundingClientRect();panel.style.setProperty('--arrow-y',`${Math.max(12,Math.min(panel.offsetHeight-12,r.top+r.height/2-h.top))}px`)};
     close.onclick=()=>{panel.hidden=true;anchor.setAttribute('aria-expanded','false')};panel.hidden=!openRegions;anchor.setAttribute('aria-expanded',String(openRegions));anchor.onclick=()=>{panel.hidden=!panel.hidden;anchor.setAttribute('aria-expanded',String(!panel.hidden));place()};nav.onscroll=place;requestAnimationFrame(place);update();
   }
+};return buildResult?.then?buildResult.then(finish):finish();
 }
-sceneFloor.onchange=()=>showFloor(Number(sceneFloor.value));
+sceneFloor.onchange=()=>showFloor(Number(sceneFloor.value),undefined,false,false,false,true);
 try{await refresh();const last=records.find(r=>r.id===localStorage.getItem('office-layout'));if(last)current=validate(last);}catch(e){msg('本機儲存不可用：'+e.message)}
 if(!current)throw Error('找不到選取的辦公室，請返回首頁重新選擇。');
-showFloor(0);
-$('#project-close').onclick=async()=>{const button=$('#project-close');if(button.disabled)return;button.disabled=true;try{const stored=(await all()).find(r=>r.id===current.id);if(stored&&(!stored.floorThumbnails?.[activeFloor])){const image=captureThumbnail?.();if(image)await saveThumbnail(current.id,image,stored.updatedAt,activeFloor);}}catch(e){console.warn('縮圖拍攝失敗',e)}finally{localStorage.removeItem('office-layout');location.reload();}};
+await showFloor(Number(localStorage.getItem("office-last-floor:"+current.id)??0));
+$('#project-close').onclick=async()=>{const button=$('#project-close');if(button.disabled)return;button.disabled=true;try{const stored=(await all()).find(r=>r.id===current.id);if(stored&&renderedFloor===activeFloor&&(!stored.floorThumbnails?.[activeFloor])){const image=captureThumbnail?.();if(image)await saveThumbnail(current.id,image,stored.updatedAt,activeFloor);}}catch(e){console.warn('縮圖拍攝失敗',e)}finally{localStorage.removeItem('office-layout');location.reload();}};
 decorateToolbar(dlg);
 $("#ceiling-auto").onclick=()=>change(()=>{draft.ceiling=autoCeiling(planCeilingCells(),draft.objects,{vent:$("#vent-style").value,smoke:$("#auto-smoke").checked,emergency:$("#auto-emergency").checked})});$("#ceiling-clear").onclick=()=>change(()=>{draft.ceiling={__empty:"tile"};for(const r of draft.ceilingRegions||[])r.fixtures={}});$("#ceiling-reset").onclick=()=>change(()=>{draft.ceiling={};for(const r of draft.ceilingRegions||[])r.fixtures={}});
 let clipboard=null,pastePreview=null,alignment=null;

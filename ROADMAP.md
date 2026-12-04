@@ -67,3 +67,19 @@ P4.1: shared desk side support correction; browser acceptance pending. P5 unchan
 
 P5：辦公椅 src/js/models/chair/{model,index,materials,behavior,state}.js；GLB 幾何/UV/命名節點及 extras，原布料 DataTexture、透明網布及 Matcap 由 materials.js 還原，GLB 單獨檢視不等於最終材質。座高、頭枕、腳輪沿用原行為；seat_anchor 隨座高，approach_anchor 朝 -Z；人物坐下與起身尚未實作。沿用現有 LOD，瀏覽器/GPU 待驗證。
 
+
+- P5.21 左右面板捲軸一致化：Pending Approval。
+
+- P5.26：app.js 初次場景建模分批回報，layout/loading-progress.js 與 css/loading-progress.css 固定載入 UI；一般配置更新維持同步。Pending Approval。
+
+
+P5.27：首頁恢復 office-layout 指定專案、記錄各專案樓層；模式轉場改用已渲染畫格累計時間，反向切換延續透明度。Pending Approval；瀏覽器待驗證。
+
+
+P5.28：同樓層鏡頭定位插值（camera.js / app.js），Pending Approval；瀏覽器待驗證。
+
+P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步屋頂、樓層與陰影；600ms 期間更新陰影，結束恢復原材質。Pending Approval。
+
+P5.29 轉場：Done（使用者驗收）。P5.30 觀看模式單選：Pending Approval；辦公桌 GLB 遷移延後。
+
+P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。

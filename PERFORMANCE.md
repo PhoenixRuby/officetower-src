@@ -36,3 +36,7 @@ P5.10 實測 13.896 秒、5 幀、平均 CPU 25.9ms、5 次 Resize 各一次 set
 
 ## P5.15
 首頁 Logo 僅在互動後載入 Three.js，進入配置器前釋放獨立預覽。樓層清單使用既有靜態縮圖或平面預覽。
+
+P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步屋頂、樓層與陰影；600ms 期間更新陰影，結束恢復原材質。Pending Approval。
+
+P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。

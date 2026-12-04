@@ -1,3 +1,31 @@
+## v6.0.0-preview.5.32
+- 轉場材質閒置分批預熱，新增效能診斷事件及陰影統計；保留原動畫。 appVersion 更新。
+
+## v6.0.0-preview.5.31
+- 修正 Dither Fade GLSL 變數衝突；轉場材質與深度材質跨轉場共用，場景重建前釋放。保留原鏡頭與動畫。appVersion 更新。
+
+## v6.0.0-preview.5.30
+- 四種觀看模式改為單選；重複點擊目標模式不重設鏡頭或中斷轉場；保留演示退出與 resume 操作。appVersion 更新。
+
+## v6.0.0-preview.5.29
+- 建築轉場使用像素覆蓋遮罩，包含自訂 Shader 外牆、木飾條、屋頂及陰影深度材質；保留 P5.28 鏡頭與 600ms。appVersion 更新。
+
+## v6.0.0-preview.5.28
+- 同樓層外觀與全景改由鏡頭控制器插值定位點，避免雙重 reset；跨樓層待同步仍沿用原流程。
+
+## v6.0.0-preview.5.26
+- 初次建模按實際完成的結構、家具、樓層及首次渲染計數；未知工作量採不定進度。固定載入框尺寸，appVersion 更新。
+
+## v6.0.0-preview.5.24
+- 首頁排序改用自適應相連單選元件，依容器寬度切換文字、圖示及更多選項，記住排序偏好。
+- 載入進度維持實際階段觸發的估計百分比；appVersion 隨版本更新。
+
+## v6.0.0-preview.5.23
+- 首頁檔案匯入圖示、單檔拖曳匯入、共用捲軸及彩蛋靜態圖對位。
+
+## v6.0.0-preview.5.21
+- 平面配置左右面板共用細版、半透明藍灰色捲軸及透明軌道。
+
 ## v6.0.0-preview.5.20
 - 載入辦公室 Dialog 依參考圖精簡字級與間距；28px 彩色大樓、16px 標題、13px 說明與百分比、8px 青藍圓角進度條。
 
@@ -810,3 +838,10 @@ Preview 8 Fix 1：桌下固定插座移至桌後踢腳板，插座中心離地 1
 
 ## Preview 8 fix 63.2.41
 - 新增樓層自訂區域、標識及配置器介面調整。
+
+## P5.25
+- Real model preparation counts; indeterminate progress for other stages.
+- Adaptive sort CSS and camera transition; exterior fade and plaza removal require browser validation. Deferred floor synchronization still rebuilds when entering overview after exterior floor change.
+
+
+P5.27：首頁恢復 office-layout 指定專案、記錄各專案樓層；模式轉場改用已渲染畫格累計時間，反向切換延續透明度。Pending Approval；瀏覽器待驗證。

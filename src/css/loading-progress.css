@@ -12,3 +12,12 @@
 #office-loading progress::-moz-progress-bar{background:var(--loading-accent);border-radius:999px}
 #office-loading output{flex:0 0 30px;text-align:right;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;margin:0;color:inherit}
 @media(prefers-reduced-motion:reduce){#office-loading progress::-webkit-progress-value{transition:none}}
+
+/* Stable dimensions for every loading phase, including indeterminate progress. */
+#office-loading>div{height:122px;min-height:122px;max-height:122px;overflow:hidden}
+#office-loading h2{height:28px;white-space:nowrap}
+#office-loading p{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#office-loading .office-loading-meter{height:20px;min-height:20px;flex-wrap:nowrap}
+#office-loading output{display:block;box-sizing:border-box;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;white-space:nowrap}
+#office-loading progress{width:0;flex:1 1 0;min-height:8px;max-height:8px;margin:0;padding:0}
+#office-loading progress::-webkit-progress-value{transition:none}

@@ -323,3 +323,11 @@ cabinet is a second static GLB provider; named drawer groups bind per-instance b
 P4.1: adjacent desk side panels retain one visible divider; shared rounded supports are assembled at overlap endpoints, original redundant legs are hidden and restored when adjacency is recomputed. Desk remains Legacy.
 
 P5：辦公椅 src/js/models/chair/{model,index,materials,behavior,state}.js；GLB 幾何/UV/命名節點及 extras，原布料 DataTexture、透明網布及 Matcap 由 materials.js 還原，GLB 單獨檢視不等於最終材質。座高、頭枕、腳輪沿用原行為；seat_anchor 隨座高，approach_anchor 朝 -Z；人物坐下與起身尚未實作。沿用現有 LOD，瀏覽器/GPU 待驗證。
+
+- P5.26：app.js 初次場景建模分批回報，layout/loading-progress.js 與 css/loading-progress.css 固定載入 UI；一般配置更新維持同步。Pending Approval。
+
+P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步屋頂、樓層與陰影；600ms 期間更新陰影，結束恢復原材質。Pending Approval。
+
+P5.30：觀看模式按鈕以目標模式判斷重複點擊，轉場中的目標即目前模式；演示模式例外。
+
+P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。
