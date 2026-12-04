@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "models": {
+    "fileSorter": {
+      "hash": "715696d4124085d37a950e6f7926efa32d96dac8eb8d0c3d7e30bd2f821a1fb6",
+      "outputHash": "abb68fb02158cf9e8bff23595808135e8f72739cbf4a42c44d5f7e5f48b44571",
+      "path": "js/models/fileSorter/model.glb"
+    },
+    "cabinet": {
+      "hash": "bc4607fbe09bda7b75bbab90cd951e0d720298ad95cd33f70b26f6859c371c2a",
+      "outputHash": "bbae545fc7082f8532a3bd5d01eec0bd32a2c4d45e0b8b1747332ef0772ba2cc",
+      "path": "js/models/cabinet/model.glb"
+    },
+    "chair": {
+      "hash": "5b7d26e01206a22881615902bb4c35a574fa1f72d9c0c227081563bfcd244f14",
+      "outputHash": "364f28ef843c6cbaac9de2937557da851fc155cc2629ea19660df6ed9bbdca5d",
+      "path": "js/models/chair/model.glb"
+    }
+  }
+}

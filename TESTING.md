@@ -1,0 +1,30 @@
+# 測試
+Node 22+，npm test 執行 tests/*.mjs；npm run test:performance 執行三個效能邏輯測試；sh tests/check.sh 檢查 JS 語法。npm run verify 建置並執行測試，任何失敗回傳非零。既有 Windows Edge 測試 tests/browser-preview8.cjs 使用 Node server 指向 site/，需本機 Edge。未執行瀏覽器測試不可聲稱畫面正常。
+63.2.90 實測 32/41 通過；既有九項失敗：accessories、camera-angles、ceiling-footprint、door-tiles、entrance-door、floor-surface、levels、scenery、seat-wiring。完整輸出見 tests/result.txt。不可為通過而刪除測試。
+
+v6.0.0-preview.1：33/42 通過（新增 model-registry 測試通過，原九項失敗不變）；效能邏輯 3/3、JS 語法、建置比對通過。瀏覽器及 GPU 未實測；v6 provider 尚無實際模型可驗證。
+
+preview.2：34/43 通過，原九項失敗不變；新增 GLB fixture 測試驗證 header、命名節點、快取命中、依賴變更、損壞修復及強制重建。效能 3/3，JS 語法及 HTTP HTML/JS 200 通過。Windows BAT、瀏覽器 WebGL、GPU 未實測。
+
+preview.3：35/44 功能測試通過，九項既有失敗不變；file-sorter-glb 驗證模型尺寸/材質/姿態、單次載入、資源共享、獨立 transform、deskFactory 配件路由。效能邏輯 3/3；Windows、WebGL、GPU 未實測。
+
+P4: npm run build passed (CACHE fileSorter, CACHE cabinet on repeat); npm test 37/46, same nine existing failures; new cabinet-glb and http-cache tests passed. npm run test:performance 3/3. Windows/browser/GPU acceptance pending. HTTP test requires built site (run build first).
+
+P4.1: build passed (both GLB CACHE); npm test 38/47, nine existing failures; shared desk support test covers four rotations, short/long sides and restoration; performance 3/3. Browser visual acceptance pending.
+
+P4.4: build passed; regression 38/47; performance 3/3; upper junction structural test covers four rotations and separation. Browser appearance not verified.
+
+P5：辦公椅 src/js/models/chair/{model,index,materials,behavior,state}.js；GLB 幾何/UV/命名節點及 extras，原布料 DataTexture、透明網布及 Matcap 由 materials.js 還原，GLB 單獨檢視不等於最終材質。座高、頭枕、腳輪沿用原行為；seat_anchor 隨座高，approach_anchor 朝 -Z；人物坐下與起身尚未實作。沿用現有 LOD，瀏覽器/GPU 待驗證。
+
+P5.3：Node build 成功，功能 38/47，效能邏輯 3/3；未執行瀏覽器實測。失敗：accessories、camera-angles、ceiling-footprint、door-tiles、entrance-door、floor-surface、levels、scenery、seat-wiring。新增 UI 操作須人工驗收，尚未有瀏覽器自動化測試。
+
+P5.6：build 成功，3 個 GLB cache hit；功能測試 38/48 passed，效能 3/3 passed。失敗項目：FAIL accessories.mjs FAIL camera-angles.mjs FAIL ceiling-footprint.mjs FAIL door-tiles.mjs FAIL entrance-door.mjs FAIL floor-surface.mjs FAIL levels.mjs FAIL scenery.mjs FAIL seat-wiring.mjs FAIL version.mjs 。未執行瀏覽器或 GPU 實測；地材 Shader 視覺待驗收。
+
+P5.7：build 成功、3 個 GLB cache hit；功能 39/48（version 測試恢復通過），效能 3/3。Markdown 任務表格及 HTML 跳脫檢查通過。瀏覽器/GPU 未實測。
+
+## P5.8
+Node build 通過，GLB cache 3/3；全測試 40/49，既有失敗：accessories、camera-angles、ceiling-footprint、door-tiles、entrance-door、floor-surface、levels、scenery、seat-wiring。新增 render-suspension 測試通過（多 Dialog、延後 resize、恢復、Live）；原效能測試 3/3。尚未實際瀏覽器/GPU 驗證，待使用者驗收。
+
+
+## P5.9
+P5.9：新增 Resize debounce、Dialog 重疊與事件順序測試；瀏覽器/GPU 待驗收。

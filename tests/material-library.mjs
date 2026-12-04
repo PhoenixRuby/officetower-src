@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {normalizeLibrary,saveMaterial,cellColor,packMaterial} from '../src/js/materials/material-library.js';
+const d={groundRegions:[{material:'custom-test'}]};const m=saveMaterial(d,{id:'custom-test',name:'測試',width:60,depth:40,pattern:'checker',a:'#ffffff',b:'#000000'});assert.deepEqual(d.groundRegions[0].size,{x:.6,z:.4});assert.equal(cellColor(m,0,0),'#ffffff');assert.equal(cellColor(m,-1,0),'#000000');assert.equal(normalizeLibrary(d.materialLibrary).length,1);assert.equal(packMaterial({Color:class{toArray(){return [0,0,0]}}},m).length,16);console.log('material library passed');

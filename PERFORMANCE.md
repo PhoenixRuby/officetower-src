@@ -1,0 +1,27 @@
+# 效能規範
+## 現有機制（須保留）
+- core/furniture-lod.js：依螢幕像素密度與遲滯切換細節，WeakMap 快取；排除透明、互動 action/adjust、InstancedMesh；以 layer 隱藏小零件，保留 picking 與原始模型。不是獨立 GLB LOD。
+- core/render-performance.js：cacheStaticMatrices 固定靜態矩陣、shaderWarmup 排程；動態零件不可誤凍結。
+- app.js：invalidateRender、visibilitychange、動畫及場景更新集中管理；新增行為接入既有排程，不新增每物件 RAF。
+- models/chair.js：WeakMap 模板及 clone；models/office-desk.js、equipment.js：共用 box geometry 與材質快取。
+- core/performance-monitor.js：沿用既有錄製及 summarize；不另造監測 UI。
+## 新增功能約束
+固定複雜模型優先評估預建 GLB；同型只載入一次，實例狀態獨立。動態尺寸按參數快取。共享資源不可在單一實例刪除時 dispose。拖曳只更新必要 transform，不重建全樓、不每幀儲存。透明與互動節點不得被錯誤合併或裁掉。動畫只更新活躍物件；事件停用須清理。LOD、Instancing、資源引用計數為後續遷移目標，不宣稱全面實作。
+## 回歸
+npm run test:performance 執行既有 LOD、靜態矩陣、錄製邏輯測試，非 GPU benchmark。固定空樓、50/200 桌、多樓層、拖曳、第一/第三人稱、日夜、反覆新增刪除場景；相同硬體/瀏覽器/解析度比較 FPS、frame time、draw calls、triangles、geometries、textures、載入時間與記憶體。先建立實測基準再設定門檻；目前未測不得填入假數據。
+
+
+## preview.3
+直立文件分類架 fileSorter 為唯一已遷移模型。src/js/models/fileSorter/model.js 為建模原始碼，index.js 為執行入口；scripts/model-build-list.mjs 註冊建置，cache/models/fileSorter/model.glb 保留，site/js/models/fileSorter/ 只部署 index.js 與 model.glb。app.js 啟動預載；seat-accessories.js 依 registry 路由，主場景、座位預覽共用模板。objects/model-loader.js 僅支援本專案靜態 exporter 子集，不是通用 GLTFLoader；共享幾何及材質保留至頁面結束，實例 transform 獨立。未新增 LOD 檔案，沿用既有 LOD。其他模型與互動未遷移；瀏覽器/GPU 實測待驗證。
+
+## P4 HTTP 快取
+建置產生 js/objects/model-versions.js，GLB URL 帶 SHA-256 內容 Hash。Node dev server 對匹配 Hash 的 GLB 回傳 public,max-age=31536000,immutable 與 ETag，條件請求 304。正式靜態主機需自行配置同等策略；HTML/JS 保持重新驗證。瀏覽器及 GPU 實測待確認。
+
+P5：辦公椅 src/js/models/chair/{model,index,materials,behavior,state}.js；GLB 幾何/UV/命名節點及 extras，原布料 DataTexture、透明網布及 Matcap 由 materials.js 還原，GLB 單獨檢視不等於最終材質。座高、頭枕、腳輪沿用原行為；seat_anchor 隨座高，approach_anchor 朝 -Z；人物坐下與起身尚未實作。沿用現有 LOD，瀏覽器/GPU 待驗證。
+
+## P5.8 Dialog 渲染策略
+Pause / Preview Only 時主場景跳過模擬與 WebGL render，延後 renderer.setSize 與相機投影更新；關閉最後一個暫停 Dialog 後合併尺寸更新並 invalidate。Shader warmup 在暫停時跳過。保留場景資源；RAF 仍有輕量狀態檢查。Live 不暫停。獨立預覽不受主場景 gate 影響。
+
+
+## P5.9
+Resize 期間保留最後畫面，CSS 拉伸；150ms 無 resize 後才更新 WebGL 尺寸。暫停期間不執行主場景 LOD；恢復後依既有規則判斷。

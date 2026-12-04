@@ -1,0 +1,12 @@
+if(Number(process.versions.node.split(".")[0])<22)throw Error("Node.js 22+ required");
+import {createServer} from 'node:http';
+import {createReadStream,statSync,realpathSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync,spawn} from 'node:child_process';
+const root=fileURLToPath(new URL('../',import.meta.url));
+if(!process.argv.includes('--no-build')){const r=spawnSync(process.execPath,['scripts/build.mjs'],{cwd:root,stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+const site=realpathSync(resolve(root,'site'));const port=Number(process.env.OFFICE_PORT||8864);const mime={'.htm':'text/html; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+const server=createServer((req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const f=realpathSync(resolve(site,'.'+(path==='/'?'/index.htm':path)));if(!f.startsWith(site+sep)||!statSync(f).isFile())throw Error('Not found');const st=statSync(f),isGLB=extname(f).toLowerCase()==='.glb';const hash=isGLB?createHash('sha256').update(readFileSync(f)).digest('hex'):null;const etag=hash?'"'+hash+'"':`W/"${st.size}-${st.mtimeMs}"`;const version=new URL(req.url,'http://localhost').searchParams.get('v');const headers={'Content-Type':mime[extname(f).toLowerCase()]||'application/octet-stream','Cache-Control':isGLB&&version===hash?'public, max-age=31536000, immutable':'no-cache','ETag':etag};if(req.headers['if-none-match']?.split(',').map(x=>x.trim()).includes(etag)){res.writeHead(304,headers).end();return;}res.writeHead(200,{...headers,'Content-Length':st.size});if(req.method==='HEAD')res.end();else createReadStream(f).on('error',()=>res.destroy()).pipe(res);}catch{res.writeHead(404).end('Not found');}});
+server.on('error',e=>{console.error(e.message);process.exitCode=1;});server.listen(port,'127.0.0.1',()=>{const url=`http://localhost:${port}/index.htm`;console.log(url);if(process.argv.includes('--open')&&process.platform==='win32')spawn('cmd.exe',['/c','start','',url],{stdio:'ignore',windowsHide:true});});

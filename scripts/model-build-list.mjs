@@ -1,0 +1,1 @@
+export default [{id:'fileSorter',source:'src/js/models/fileSorter/model.js',dependencies:['src/vendor/three.module.js']},{id:'cabinet',source:'src/js/models/cabinet/model.js',dependencies:['src/vendor/three.module.js']},{id:'chair',source:'src/js/models/chair/model.js',dependencies:['src/vendor/three.module.js','src/js/models/chair/materials.js']}];

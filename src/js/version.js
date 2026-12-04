@@ -1,0 +1,11 @@
+export const APP_VERSION = Object.freeze({major:6,preview:5,fix:9,semver:'6.0.0-preview.5.9',date:'2026-12-04'});
+export const versionLabel = `v${APP_VERSION.semver}`;
+export const versionTitle = `3D 辦公室配置器 · ${versionLabel}`;
+export const exportProject = project => ({...project,appVersion:{...APP_VERSION}});
+export function splitChangelog(source){
+  const heading = `## v${APP_VERSION.semver}`;
+  const lines=source.split(/\r?\n/), start=lines.findIndex(line=>line.replace(/^#{1,6}\s+/,'')===heading.slice(3));
+  if(start<0)return {current:'',history:source.trim()};
+  let end=start+1;while(end<lines.length&&!/^#{1,2}\s+v\d/.test(lines[end]))end++;
+  return {current:lines.slice(start+1,end).join('\n').trim(),history:[...lines.slice(0,start),...lines.slice(end)].join('\n').trim()};
+}
