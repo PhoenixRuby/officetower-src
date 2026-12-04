@@ -63,3 +63,37 @@ P5.3：src/js/layout/editor.js 暫管板面顯示選項、畫布尺寸/輔助線
 
 ## P5.9
 `src/js/core/render-suspension.js`: createRenderSuspension(getDialogs, applySize, invalidate, {now,delay,event}); resize(true) 初始化，resize() 延後，tick() 釋放，isPaused() 判斷。performance-monitor.js 的 event(type,detail) 記錄事件。
+
+### P5.10
+- `layout/home-page.js`：首頁入口、專案操作、搜尋排序；選取後才動態載入 app。
+- `layout/loading-progress.js`：載入階段進度。
+- `css/home-page.css`：首頁響應式版型。
+- `core/performance-monitor.js`：錄製 ID、結束時間。
+
+
+## P5.11
+`layout/project-thumbnail-capture.js`：captureProjectThumbnail(T,renderer,scene,options)，離屏正交拍攝目前樓層、恢復場景與 renderer 狀態。`storage/layouts.js`：saveThumbnail(id,image,revision,level)，以 updatedAt 防止過期覆寫；首頁讀取靜態圖，無圖時使用原平面預覽。
+
+- P5.12：`src/css/home-page.css` 的 `.home-shell` 管理首頁雙欄置中與 1440px 上限；手機版維持單欄。
+
+- P5.13：`layout/project-menu.js` 的 `createProjectMenu()` 回傳 `{element, addAction(label, fn)}`，管理卡片選單圖示、開關及焦點；樣式在 `css/home-page.css`。
+
+P5.14：home-page.css 管理 768px 以下搜尋、卡片、版本資訊；home-page.js 移除搜尋切換並將選單移出 footer；project-menu.js 建立獨立分隔線。
+
+
+## P5.15
+`src/js/layout/floor-dialogs.js`: `pickFloor(layout, activeFloor, onRename)` 選擇及重新命名；`floorCopyDialog(layout, activeFloor, onApply)` 建立／覆寫並回傳完成狀態。`src/css/floor-dialogs.css` 管理版面。`home-page.js` 按需啟動 `home-logo.js`。
+
+### P5.16
+- `layout/floor-heading.js`：樓層名稱原地編輯，透過 editor change/undo/save。
+- `layout/floor-dialogs.js`：選擇樓層與新增／複製入口。
+- `storage/layouts.js`：本機逐樓層縮圖快取。
+
+## P5.17
+- `thumbnail-display.js`：樓層縮圖、缺圖浮水印及首頁封面樓層標示。
+
+P5.18：floor-dialogs.js 管理大樓起始及總樓層；home-logo.js 提供 prepareLogo。
+
+- P5.19: `layout/floor-dialogs.js` + `css/floor-dialogs.css` own compact building settings and live floor mapping. `layout/editor.js` retains cross-floor facility tool state and pointer handling; `layout/levels.js` retains shared placement validation.
+
+- 載入辦公室：`layout/loading-progress.js` 管理進度；`src/css/loading-progress.css` 管理緊湊版型及跨瀏覽器進度條；使用 `assets/project-building.png`。

@@ -29,3 +29,5 @@ Dialog 抬頭須有圖示及標題；文字選單不得繼承全域固定尺寸 
 
 ## P5.9
 Resize 與 Dialog 暫停須使用共用 render-suspension 模組，錄製版本使用 APP_VERSION。
+
+P5.20 UI 規範：小型載入 Dialog 採 16px 標題、13px 說明及百分比、28px 彩色大樓、8px 青藍 #169BC9 圓角進度條；避免全體文字放大。

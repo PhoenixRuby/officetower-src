@@ -1,4 +1,4 @@
-export const APP_VERSION = Object.freeze({major:6,preview:5,fix:9,semver:'6.0.0-preview.5.9',date:'2026-12-04'});
+export const APP_VERSION = Object.freeze({major:6,preview:5,fix:20,semver:'6.0.0-preview.5.20',date:'2026-12-04'});
 export const versionLabel = `v${APP_VERSION.semver}`;
 export const versionTitle = `3D 辦公室配置器 · ${versionLabel}`;
 export const exportProject = project => ({...project,appVersion:{...APP_VERSION}});

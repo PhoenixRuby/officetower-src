@@ -28,3 +28,35 @@ Node build 通過，GLB cache 3/3；全測試 40/49，既有失敗：accessories
 
 ## P5.9
 P5.9：新增 Resize debounce、Dialog 重疊與事件順序測試；瀏覽器/GPU 待驗收。
+
+### P5.10
+- build 成功，三個 GLB cache 命中；功能回歸 40/49（既有失敗），效能 3/3。
+- 未進行瀏覽器、手機及 GPU 實測；首頁縮圖為 Canvas 平面圖，載入百分比為工作階段權重，返回首頁以重新載入文件釋放場景，尚未跨頁重用引擎。
+
+P5.11：建置成功、GLB 快取 3/3；功能測試 41/50（既有九項失敗）；效能 3/3。縮圖新增模擬 GPU 失敗時狀態復原測試，實際 WebGL 未驗證。
+
+## P5.12
+- 首頁共用置中容器（1440px），保留手機單欄。功能測試 41/50，既有九項未通過；效能測試 3/3。瀏覽器視覺驗收待確認。
+
+## P5.13
+首頁卡片下拉選單獨立模組與樣式；建置通過、GLB cache 3/3、功能 41/50（九項既有失敗）、效能 3/3。瀏覽器排版與鍵盤操作待驗收。
+
+## P5.14
+建置通過，GLB cache 3/3；功能 41/50（九項既有失敗），效能 3/3。手機 320/375/767px 搜尋排序同列、卡片時間靠左、右上選單、版本背景及桌面 Hover/刪除警示待瀏覽器驗收。
+
+
+## P5.15
+P5.15：驗證樓層命名儲存、複製／覆寫、手機版排列及 Logo 互動。每層獨立立體縮圖尚未完成。
+
+P5.16：需人工驗證樓層名稱 Enter/ESC、管理樓層入口、卡片行高、透明度 Slider、選單 Hover、逐樓層縮圖。
+
+## P5.17
+- Build 通過，GLB cache 3/3，功能 40/50，效能 3/3。瀏覽器與 IndexedDB 實際操作待驗證。
+
+P5.18：驗證首次拖曳 Logo、樓層反白、大樓設定確認與復原。
+
+### P5.19
+- Build: pass, GLB cache 3/3. Regression: 40/50; performance: 3/3.
+- Browser validation attempted with Chromium; navigation blocked by administrator policy. Actual layout and facility drag require user verification.
+
+P5.20：建置通過、GLB 快取 3/3、功能 40/50、效能 3/3；載入視窗 CSS 與 HTML 已更新，實際瀏覽器外觀待驗收。
