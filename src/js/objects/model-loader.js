@@ -11,3 +11,14 @@ export function parseStaticGLB(T,buffer){
 }
 export async function prepareStaticModel(T,id,url){let cache=templates.get(T);if(!cache){cache=new Map();templates.set(T,cache);}if(!cache.has(id)){const pending=(async()=>{const version=versions[id.replace(/^seat:/,'')];if(version){url=new URL(url);url.searchParams.set('v',version);}const r=await fetch(url);if(!r.ok)throw Error(`Model ${id}: HTTP ${r.status}`);return parseStaticGLB(T,await r.arrayBuffer());})();cache.set(id,pending);try{cache.set(id,await pending);}catch(e){cache.delete(id);throw e;}}return await cache.get(id);}
 export function instantiateStaticModel(T,id){const t=templates.get(T)?.get(id);if(!t||typeof t.clone!=='function')throw Error(`Model not prepared: ${id}`);return t.clone(true);}
+
+// Optional prebuilt tiers; existing adapters continue using their near model.
+import {validateResource,resolveTier} from './model-resources.js';
+const resourceKey=(r,t)=>t==='near'?r.id:`${r.id}@${t}`;
+export async function prepareModelResource(T,resource,tier='near'){
+ validateResource(resource);const actual=resolveTier(resource,tier);
+ await prepareStaticModel(T,resourceKey(resource,actual),resource.urls[actual]);return actual;
+}
+export function instantiateModelResource(T,resource,tier='near'){
+ const actual=resolveTier(resource,tier);return instantiateStaticModel(T,resourceKey(resource,actual));
+}

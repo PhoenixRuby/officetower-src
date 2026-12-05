@@ -1,3 +1,5 @@
+import {instantiateModelResource} from '../objects/model-loader.js';
+import {resource as cabinetResource} from '../models/cabinet/index.js';
 import {deskBatchManager} from './desk-batch.js';
 import {chairProxyManager} from './chair-proxy.js';
 // Render-only detail filtering. Original meshes, transforms and picking remain intact.
@@ -15,7 +17,7 @@ export function furnitureLOD(T){
   const focal=height*camera.zoom/(2*Math.tan(camera.fov*Math.PI/360));
   for(const root of roots){if(!root.visible)continue;for(const cab of root.children){
    if(cab.userData.movablePart!=="cabinet"||!cab.visible)continue;
-   let item=cabinetCache.get(cab);if(!item){const front=cab.getObjectByName('drawer_1_front');if(!front)continue;const drawers=[1,2,3].map(i=>cab.getObjectByName(`drawer_${i}`));if(drawers.some(d=>!d))continue;let count=0,shadow=false,receive=false;cab.traverse(o=>{if(o.isMesh){count++;shadow||=o.castShadow;receive||=o.receiveShadow;}});proxyGeometry??=new T.BoxGeometry(1,1,1);const proxy=new T.Mesh(proxyGeometry,front.material);proxy.position.set(0,.34,0);proxy.scale.set(.397,.535,.49);proxy.castShadow=shadow;proxy.receiveShadow=receive;item={front,drawers,count,proxy,far:false};cabinetCache.set(cab,item);}
+   let item=cabinetCache.get(cab);if(!item){const front=cab.getObjectByName('drawer_1_front');if(!front)continue;const drawers=[1,2,3].map(i=>cab.getObjectByName(`drawer_${i}`));if(drawers.some(d=>!d))continue;let count=0,shadow=false,receive=false;cab.traverse(o=>{if(o.isMesh){count++;shadow||=o.castShadow;receive||=o.receiveShadow;}});let proxy;try{const g=instantiateModelResource(T,cabinetResource,'far');if(g.children.length===1&&g.children[0].isMesh)proxy=g.children[0];}catch{}if(!proxy){proxyGeometry??=new T.BoxGeometry(1,1,1);proxy=new T.Mesh(proxyGeometry,front.material);proxy.position.set(0,.34,0);proxy.scale.set(.397,.535,.49);}proxy.castShadow=shadow;proxy.receiveShadow=receive;item={front,drawers,count,proxy,far:false};cabinetCache.set(cab,item);}
    cab.getWorldPosition(world);view.copy(world).applyMatrix4(camera.matrixWorldInverse);const pixels=.62*focal/Math.max(.1,-view.z-.35);item.far=view.z<0&&pixels<(item.far?32:24);
    if(!item.far||item.drawers.some(d=>Math.abs(d.position.z)>.001||d.userData.actionState?.open))continue;
    // Keep the current coverage-fade material and shadow silhouette.

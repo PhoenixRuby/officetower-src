@@ -17,9 +17,9 @@ for(const name of ['CHANGELOG.md','ROADMAP.md','MODULE_MAP.md','KNOWN_ISSUES.md'
 function verify(a,b){if(statSync(a).isDirectory()){for(const n of readdirSync(a))verify(join(a,n),join(b,n));}else if(!readFileSync(a).equals(readFileSync(b)))throw Error('Output mismatch: '+b);}
 for(const name of entries)verify(join(src,name),join(site,name));
 console.log('site built and verified');
-for(const [id,m] of Object.entries(models)){const dest=join(site,m.path);mkdirSync(join(dest,'..'),{recursive:true});cpSync(join(root,'cache/models',id,'model.glb'),dest);verify(join(root,'cache/models',id,'model.glb'),dest);if(id!=='chair')rmSync(join(dest,'..','model.js'),{force:true});}
+for(const [id,m] of Object.entries(models)){const dest=join(site,m.path);mkdirSync(join(dest,'..'),{recursive:true});cpSync(join(root,'cache/models',id,'model.glb'),dest);verify(join(root,'cache/models',id,'model.glb'),dest);for(const [tier,l] of Object.entries(m.lods)){const target=join(site,l.path),source=join(root,'cache/models',id,(tier==='medium'?'lod1':'lod2')+'.glb');cpSync(source,target);verify(source,target);}if(id!=='chair')rmSync(join(dest,'..','model.js'),{force:true});}
 
-writeFileSync(join(site,"js/objects/model-versions.js"),"export default "+JSON.stringify(Object.fromEntries(Object.entries(models).map(([id,m])=>[id,m.outputHash])))+";\n");
+writeFileSync(join(site,"js/objects/model-versions.js"),"export default "+JSON.stringify(Object.fromEntries(Object.entries(models).flatMap(([id,m])=>[[id,m.outputHash],...Object.entries(m.lods).map(([tier,l])=>[id+'@'+tier,l.outputHash])])))+";\n");
 
 // Verify the runtime LOD dependency after build-only model sources are removed.
 await import(new URL("../site/js/core/furniture-lod.js",import.meta.url));

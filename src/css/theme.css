@@ -249,3 +249,56 @@ body input:is(:not([type]),[type=text],[type=number],[type=search],[type=passwor
 body #editor #vertical-tools button[aria-pressed=true],body #editor #vertical-tools button[aria-pressed=true]:hover{background:#169bc9;color:#fff;border-color:#169bc9;box-shadow:none}
 /* P5.23: match editor scrollbars throughout the application. */
 html,body,body *{scrollbar-width:thin;scrollbar-color:#7895aa66 transparent}html::-webkit-scrollbar,body::-webkit-scrollbar,body *::-webkit-scrollbar{width:7px;height:7px}html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,body *::-webkit-scrollbar-track{background:transparent}html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scrollbar-thumb{background:#7895aa66;border-radius:8px}body #project-home,body #project-home .home-sidebar{scrollbar-width:thin;scrollbar-color:#7895aa66 transparent}
+body #seat-panel :is([data-seat-mode],[data-seat-add], [data-seat-device-list] button)[aria-pressed=true]{background:var(--ui-primary)!important;color:white!important;border-color:var(--ui-accent)!important}
+#seat-panel .wire-wall-anchor{pointer-events:auto;width:24px;height:24px;min-height:0;padding:0;transform:translate(-50%,-50%);border-radius:5px;background:transparent;z-index:5}
+#seat-panel .wire-wall-anchor.wire-plug{background:#52616c}
+.wire-guide{animation:wire-flow .65s linear infinite}@keyframes wire-flow{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.wire-guide{animation:none}}
+body.project-pending{background:var(--ui-home)}
+body{color-scheme:light}body.night-theme{color-scheme:dark}body input[type=range]{accent-color:#159bc2}body :is(#editor,#seat-panel,#view-options) input[type=range]:not(#watermark){color-scheme:inherit}body :is(#editor,#seat-panel,#view-options) input[type=range]:not(#watermark)::-webkit-slider-runnable-track{background:linear-gradient(to right,#159bc2 0 var(--range-fill,0%),var(--ui-border) var(--range-fill,0%) 100%);border-radius:8px;height:6px}body :is(#editor,#seat-panel,#view-options) input[type=range]:not(#watermark)::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#159bc2;margin-top:-5px}body :is(#editor,#seat-panel,#view-options) input[type=range]:not(#watermark){appearance:none;background:transparent}body #seat-panel [data-seat-device-settings] label{display:grid;gap:6px}body #seat-panel [data-seat-device-settings] input:not([type=range]){width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--ui-border);border-radius:8px}
+/* HUD contrast follows the scene, not the independent interface theme. */
+body:not(.scene-night) .tools{--ui-hud:#17334b;--ui-shadow:#ffffff99;--ui-accent:#087cc7}
+body.scene-night .tools{--ui-hud:#edf6ff;--ui-shadow:#061426;--ui-accent:#65c7ff}
+body.scene-night .tools .scene-tool-group button:not([aria-pressed=true]){color:#edf6ff}
+body.scene-night #scene-level button:not([aria-pressed=true]){color:#e1edf8}
+#view-options.home-context :is(#stats,#avatar-preview,.avatar-actions){display:none!important}
+#view-options.home-context [data-preset-save]{pointer-events:none}
+body.scene-night #scene-level{--ui-ink:#e1edf8;--floor-hud-idle:#20384d99;--floor-hud-hover:#34536ccc;--ui-shadow:#061426}
+body:not(.scene-night) #scene-level{--ui-ink:#294b65;--floor-hud-idle:#f8fafc85;--floor-hud-hover:#f8fafcb3;--ui-shadow:#ffffff99}
+body #view-options.home-context{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+#view-options .home-file-note{display:none}#view-options.home-context .home-file-note{display:block}#view-options.home-context [data-settings-section="3"] > :not(h3):not(.home-file-note){display:none!important}
+/* P5.42.6 shared single-choice and glass palette. */
+body{--ui-glass:color-mix(in srgb,var(--ui-panel) 80%,transparent)}
+body #scene-level .department-nav{--ui-ink:#344b63;--ui-muted:#536b80;--ui-panel:#f8fafc;--ui-border:#ced8e4;--floor-hud-panel:rgba(248,250,252,.80);--floor-hud-hover:#d9edfc;--floor-hud-active:#086da9;color:var(--ui-ink)!important;backdrop-filter:blur(16px)}
+body.night-theme #scene-level .department-nav{--ui-ink:#e2edf7;--ui-muted:#b5c7d8;--ui-panel:#182b3c;--ui-border:#40576b;--floor-hud-panel:rgba(24,43,60,.80);--floor-hud-hover:#34556e;--floor-hud-active:#176cb2}
+body.scene-night #scene-level .department-nav button:not([aria-pressed=true]){color:var(--ui-ink)}
+body .pad #ball{position:relative;background:radial-gradient(circle at 34% 28%,#e1f0fccc,#7895af77);overflow:hidden;padding:0}body .pad #ball svg{width:100%;height:100%;pointer-events:none}
+body .sliding-choice{position:relative!important;isolation:isolate;display:flex;gap:3px!important;padding:4px!important;border:1px solid var(--ui-border)!important;border-radius:12px!important;background:transparent!important;overflow:hidden;box-sizing:border-box}
+body .sliding-choice::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:0;top:0;width:var(--slide-w);height:var(--slide-h);transform:translate(var(--slide-x),var(--slide-y));background:var(--ui-selected);border-radius:8px;transition:transform .2s ease,width .2s ease,height .2s ease}
+body :is(#editor,#seat-panel,#view-options,#project-home) .sliding-choice > button,body #project-home .home-theme.sliding-choice > button[aria-pressed=true],body #project-home .adaptive-choice .adaptive-bar.sliding-choice > button[aria-pressed=true]{position:relative;background:transparent!important;color:var(--ui-ink)!important;border:0!important;box-shadow:none!important;border-radius:8px!important;min-width:0;white-space:nowrap}
+body #project-home .sliding-choice > button svg{color:inherit!important}
+body #view-options .theme-choice button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}body #view-options .theme-choice svg{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){body .sliding-choice::before{transition:none}}
+body #seat-panel .seat-mode-tabs.sliding-choice > button[aria-pressed=true]{background:transparent!important;color:var(--ui-ink)!important;border:0!important}
+body #view-options .sliding-choice > button[aria-pressed=true]{background:transparent!important;color:var(--ui-ink)!important;border:0!important}
+
+/* P5.42.7: shared tinted glass, independent of scene lighting. */
+body{--ui-dialog-glass:rgba(192,207,219,.82);--ui-dialog-row:rgba(233,240,246,.72)}
+body.night-theme{--ui-dialog-glass:rgba(24,43,60,.86);--ui-dialog-row:rgba(42,64,82,.76)}
+body #view-options,body dialog.department-picker.floor-v6.floor-select-v6{background:var(--ui-dialog-glass)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ui-ink)!important}
+body #view-options::backdrop,body dialog.floor-select-v6::backdrop{background:rgba(12,26,39,.24)}
+body #view-options .theme-choice > button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;height:auto}
+body #view-options .theme-choice > button svg{display:block!important;width:20px;height:20px;flex:none}
+body #view-options .theme-choice > button:focus:not(:focus-visible){outline:none}
+/* P5.42.9 clean light palette and synchronized theme transitions. */
+body:not(.night-theme){--ui-ink:#203b53;--ui-muted:#60778d;--ui-panel:#f8fbff;--ui-surface:#fff;--ui-raised:#edf5fc;--ui-control:#f8fbff;--ui-border:#d6e4f0;--ui-primary:#087ac5;--ui-hover:#eaf5ff;--ui-selected:#dceeff;--ui-dialog-glass:rgba(248,251,255,.78);--ui-dialog-row:rgba(255,255,255,.72)}
+body:not(.scene-night) .tools{--ui-hud:#173d60;--ui-accent:#00558c;--hud-hover:rgba(234,245,255,.48);--hud-press:rgba(220,238,255,.7)}
+body.scene-night .tools{--hud-hover:rgba(150,195,245,.16);--hud-press:rgba(150,195,245,.25)}
+body:not(.scene-night) .tools .scene-tool-group button:not([aria-pressed=true]){color:#173d60;text-shadow:none}
+body:not(.scene-night) .tools .scene-tool-group button[aria-pressed=true]{color:#00558c;text-shadow:none}
+@media(hover:hover){body .tools .scene-tool-group>button:not(:disabled):hover,body .tools .scene-tool-group .sky-control>#day-night:not(:disabled):hover{background:var(--hud-hover)!important}}
+body:not(.night-theme) #scene-level .department-nav{--ui-ink:#203b53;--ui-muted:#60778d;--floor-hud-panel:rgba(248,251,255,.82);--floor-hud-hover:#eaf5ff;--ui-border:#d6e4f0}
+body.theme-ready #project-home,body.theme-ready #project-home :is(.home-sidebar,.home-library,.home-record,.home-preview,button,input,summary,svg,strong,small,span,h1,h2,p),body.theme-ready :is(#view-options,#editor,#seat-panel,.department-nav,.floor-select-v6){transition-property:background-color,color,border-color,box-shadow,fill,stroke;transition-duration:.35s;transition-timing-function:ease-in-out}
+body.theme-ready .sliding-choice::before{transition:transform .2s ease,width .2s ease,height .2s ease,background-color .35s ease-in-out}
+@media(prefers-reduced-motion:reduce){body.theme-ready #project-home,body.theme-ready #project-home *,body.theme-ready .sliding-choice::before{transition-duration:0s!important}}

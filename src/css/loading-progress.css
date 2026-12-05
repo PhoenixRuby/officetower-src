@@ -21,3 +21,5 @@
 #office-loading output{display:block;box-sizing:border-box;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;white-space:nowrap}
 #office-loading progress{width:0;flex:1 1 0;min-height:8px;max-height:8px;margin:0;padding:0}
 #office-loading progress::-webkit-progress-value{transition:none}
+body.night-theme #office-loading{background:var(--ui-home);--loading-track:var(--ui-border);--loading-accent:var(--ui-accent)}
+body.night-theme #office-loading>div{background:var(--ui-panel);color:var(--ui-ink)}

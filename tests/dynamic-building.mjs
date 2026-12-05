@@ -43,3 +43,5 @@ overview.dispose();
 const allConfigured=dynamicBuilding(T,[{...floors[0],placeholder:false},{...floors[1],placeholder:false}],1);
 for(const group of allConfigured.full.children){const facade=group.children.find(o=>o.geometry?.attributes.panelKind);assert.ok(Array.from(facade.geometry.attributes.panelKind.array).every(k=>k!==10));}
 allConfigured.dispose();
+
+const mood=dynamicBuilding(T,floors,1);const facade=mood.full.children[0].children.find(o=>o.material?.uniforms?.night);const slab=mood.full.children[0].children[0];const day=slab.material.color.clone();mood.blend(.5);assert.equal(facade.material.uniforms.night.value,.5);mood.blend(1);assert.ok(!slab.material.color.equals(day));mood.blend(0);assert.ok(slab.material.color.equals(day));assert.equal(facade.material.uniforms.night.value,0);mood.dispose();

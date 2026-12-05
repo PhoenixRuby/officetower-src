@@ -28,7 +28,7 @@ export function buildingFade(T){
    if(!entry){const original=o.material, list=Array.isArray(original)?original:[original];const items=list.map(m=>variant(m,channel));entry={original,items,depth:o.customDepthMaterial};objects.set(o,entry);o.material=Array.isArray(original)?items.map(v=>v.material):items[0].material;
     if(o.castShadow&&o.isMesh){const m=list[0];let depth=o.customDepthMaterial;if(!depth){depth=depths.get(m);if(!depth){depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:m.map,alphaMap:m.alphaMap,alphaTest:m.alphaTest,side:m.side});depths.set(m,depth);}}entry.depthVariant=variant(depth,channel);o.customDepthMaterial=entry.depthVariant.material;}
    }
-   for(const v of entry.items)v.coverage.value=alpha;if(entry.depthVariant)entry.depthVariant.coverage.value=alpha;
+   for(const [i,v] of entry.items.entries()){v.coverage.value=alpha;const source=Array.isArray(entry.original)?entry.original[i]:entry.original;if(source.color&&v.material.color)v.material.color.copy(source.color);if(source.emissive&&v.material.emissive)v.material.emissive.copy(source.emissive);if(source.emissiveIntensity!==undefined)v.material.emissiveIntensity=source.emissiveIntensity;}if(entry.depthVariant)entry.depthVariant.coverage.value=alpha;
   });
  }
  function restore(){for(const [o,e] of objects){o.material=e.original;o.customDepthMaterial=e.depth;}objects.clear();}

@@ -4,6 +4,7 @@ export function captureProjectThumbnail(T,renderer,scene,{floor,boundary,desks,f
  const roots=[floor,boundary,...desks].filter(Boolean), keep=new Set(roots);
  const visible=scene.children.map(o=>[o,o.visible]);
  const background=scene.background, fog=scene.fog, target=renderer.getRenderTarget(), viewport=renderer.getViewport(new T.Vector4()), scissor=renderer.getScissor(new T.Vector4()), scissorTest=renderer.getScissorTest();
+ const clearColor=renderer.getClearColor(new T.Color()),clearAlpha=renderer.getClearAlpha();
  const exposure=renderer.toneMappingExposure, hard=floor.material.uniforms.hard.value, brightness=floor.material.uniforms.officeBrightness.value;
  const w=640,h=480, rt=new T.WebGLRenderTarget(w,h,{depthBuffer:true});rt.texture.colorSpace=T.SRGBColorSpace;
  const base=new T.Group(), material=new T.MeshStandardMaterial({color:0xd9dce0,roughness:.85});
@@ -16,13 +17,13 @@ export function captureProjectThumbnail(T,renderer,scene,{floor,boundary,desks,f
  const lights=scene.children.filter(o=>o.isLight).map(o=>[o,o.intensity,o.color?.clone()]);
  try{
   for(const [o] of visible)o.visible=keep.has(o)||o.isLight||lights.some(([l])=>l.target===o);
-  scene.add(base);scene.background=new T.Color(0xe9ebee);scene.fog=null;
+  scene.add(base);scene.background=null;renderer.setClearColor(0x000000,0);scene.fog=null;
   for(const [o] of lights){if(o.isHemisphereLight)o.intensity=1.45;if(o.isAmbientLight)o.intensity=.4;if(o.isDirectionalLight){o.intensity=2.2;o.color.set(0xfffbf4)}}
   floor.material.uniforms.hard.value=1;floor.material.uniforms.officeBrightness.value=1;renderer.toneMappingExposure=1.1;
   renderer.shadowMap.needsUpdate=true;renderer.setRenderTarget(rt);renderer.render(scene,camera);
   const pixels=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,pixels);
-  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),data=ctx.createImageData(w,h);for(let y=0;y<h;y++)data.data.set(pixels.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);ctx.putImageData(data,0,0);return canvas.toDataURL('image/webp',.86);
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),data=ctx.createImageData(w,h);for(let y=0;y<h;y++)data.data.set(pixels.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);ctx.putImageData(data,0,0);return canvas.toDataURL('image/png');
  }finally{
-  scene.remove(base);for(const m of base.children)m.geometry.dispose();material.dispose();for(const [o,v] of visible)o.visible=v;for(const [o,i,c] of lights){o.intensity=i;if(c)o.color.copy(c)}scene.background=background;scene.fog=fog;floor.material.uniforms.hard.value=hard;floor.material.uniforms.officeBrightness.value=brightness;renderer.toneMappingExposure=exposure;renderer.setRenderTarget(target);renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);renderer.shadowMap.needsUpdate=true;rt.dispose();
+  scene.remove(base);for(const m of base.children)m.geometry.dispose();material.dispose();for(const [o,v] of visible)o.visible=v;for(const [o,i,c] of lights){o.intensity=i;if(c)o.color.copy(c)}renderer.setClearColor(clearColor,clearAlpha);scene.background=background;scene.fog=fog;floor.material.uniforms.hard.value=hard;floor.material.uniforms.officeBrightness.value=brightness;renderer.toneMappingExposure=exposure;renderer.setRenderTarget(target);renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);renderer.shadowMap.needsUpdate=true;rt.dispose();
  }
 }

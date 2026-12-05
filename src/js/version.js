@@ -1,7 +1,7 @@
-export const APP_VERSION = Object.freeze({major:6,preview:5,fix:38,patch:5,semver:'6.0.0-preview.5.38.5',date:'2026-12-05'});
+export const APP_VERSION = Object.freeze({major:6,preview:5,fix:42,patch:10,semver:'6.0.0-preview.5.42.10',date:'2026-12-05'});
 export const versionLabel = `v${APP_VERSION.semver}`;
 export const versionTitle = `3D 辦公室配置器 · ${versionLabel}`;
-export const exportProject = project => ({...project,appVersion:{...APP_VERSION}});
+export const exportProject = project => ({...project,format:"officetower-layout",appVersion:{...APP_VERSION}});
 export function splitChangelog(source){
   const heading = `## v${APP_VERSION.semver}`;
   const lines=source.split(/\r?\n/), start=lines.findIndex(line=>line.replace(/^#{1,6}\s+/,'')===heading.slice(3));

@@ -7,23 +7,23 @@
 | officeDesk | 辦公桌 | scene | legacy | procedural | self, cross-object | review-required |
 | copier | 影印機 | scene | legacy | procedural | self, cross-object | review-required |
 | shredder | 碎紙機 | scene | legacy | procedural | self, cross-object | review-required |
-| paperCarton | A4 紙箱 | scene | legacy | procedural | self, cross-object | review-required |
+| paperCarton | A4 紙箱 | scene | legacy | glb | self, cross-object | review-required |
 | laptop | 筆電（獨立） | scene | legacy | procedural | self, cross-object | review-required |
 | character | 人物 | avatar | legacy | external | self, cross-object | review-required |
 | seat:cabinet | cabinet | embedded | v6 | glb | self, cross-object | drawer behavior; browser-pending |
 | seat:chair | chair | embedded | v6 | glb | self, cross-object | height/headrest/casters; seat anchor; sit planned; browser-pending |
 | seat:fileSorter | fileSorter | embedded | v6 | glb | 無專屬互動 | no-specific-behavior; browser-pending |
-| seat:keypad | keypad | embedded | legacy | procedural | self, cross-object | review-required |
+| seat:keypad | keypad | embedded | legacy | glb | self, cross-object | review-required |
 | seat:laptop | laptop | embedded | legacy | procedural | self, cross-object | review-required |
-| seat:mechanical | mechanical | embedded | legacy | procedural | self, cross-object | review-required |
-| seat:membrane | membrane | embedded | legacy | procedural | self, cross-object | review-required |
+| seat:mechanical | mechanical | embedded | legacy | glb | self, cross-object | review-required |
+| seat:membrane | membrane | embedded | legacy | glb | self, cross-object | review-required |
 | seat:monitor24 | monitor24 | embedded | legacy | procedural | self, cross-object | review-required |
 | seat:monitor27 | monitor27 | embedded | legacy | procedural | self, cross-object | review-required |
 | seat:monitor32 | monitor32 | embedded | legacy | procedural | self, cross-object | review-required |
-| seat:mouse | mouse | embedded | legacy | procedural | self, cross-object | review-required |
+| seat:mouse | mouse | embedded | legacy | glb | self, cross-object | review-required |
 | seat:stripIndividual | stripIndividual | embedded | legacy | procedural | self, cross-object | review-required |
 | seat:stripMaster | stripMaster | embedded | legacy | procedural | self, cross-object | review-required |
-| seat:trayStack | trayStack | embedded | legacy | procedural | self, cross-object | review-required |
+| seat:trayStack | trayStack | embedded | legacy | glb | self, cross-object | review-required |
 | wall | wall | environment | legacy | procedural | 未盤點 | review-required |
 | window | window | environment | legacy | procedural | 未盤點 | review-required |
 | door | door | environment | legacy | procedural | 未盤點 | review-required |

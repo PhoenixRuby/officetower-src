@@ -14,3 +14,24 @@ P5.38 自動驗證：build 成功、3 GLB 驗證成功、部署 LOD import 成�
 
 ## P5.38.1
 - 桌面與下隔板共平面修正、1mm 拼接縫；新增幾何測試，實機第一人稱待驗證。GLB 進度不變。
+
+## P5.39
+共用資源 descriptor、載入/實例化 API、LOD fallback 與像素選級基礎；既有三種 GLB adapter 已接入 near 路徑。尚未生成 LOD GLB，未接管場景既有動態 LOD；manifest JSON schema 完整驗證及外部 GLB 支援仍待完成。模型數量 3/19 不變。
+建置成功、GLB 3/3、效能 3/3、回歸 48/57；人工驗收：啟動、三種模型互動、視角/樓層切換、短效能 Log。
+
+## P5.40
+- 三種模型各提供 model.glb / lod1.glb / lod2.glb；建置驗證 hash、面數與 primitive 數。原始 near 與互動節點保留。
+- 椅子中遠距離優先使用預建合併幾何，沿用材質角色、座高、頭枕、活塞調整及原 LOD 門檻；三層櫃遠距離優先使用預建方盒。資源缺失時保留原 runtime 備援。
+- 三層櫃中距離、文件架中遠距離僅產出資源，尚未接管場景切換；文件架兩層共用相同簡化策略（按材質合併，不減面）。LOD 資源目前每次建置重新生成。
+- 人工驗證：椅子頭枕/座高、抽屜開合、文件架、第一人稱、遠近切換、跨樓層轉場與效能 JSON。瀏覽器實機待驗。
+
+## P5.41
+- membrane/keypad/mechanical/mouse/paperCarton/trayStack：原始 JS 保留，建置輸出 near/medium/far，場景優先使用已準備 near GLB。
+- 中遠距離靜態用品合併同材質幾何，不減少面數；紙箱保留活動節點，不合併，重新綁定掀蓋與取紙事件。中遠距離資源尚未接管場景。
+- 驗收：六種外觀、鍵盤按鍵排列、滑鼠滾輪、文件盤層數、紙箱掀蓋與取紙、既有專案、轉場及第一人稱。
+
+## P5.41.5 — wiring UI refinement
+- Custom device names saved through validateParts; unnamed labels hidden. Laptop size label deferred until model sizes are defined in P5.42.
+- One-elbow wiring paths, explicit top/under controls, plug icon, always-visible four outlet choices, confirmation before disconnecting occupied outlet.
+- Manual validation: day/night wire visibility, socket selection, naming save/reopen/export, surface movement, outlet changes. Browser visual validation pending.
+- P5.42 remains the combined keyboard/mouse/receiver/port and two-mode seat editor migration.

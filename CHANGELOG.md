@@ -1,3 +1,63 @@
+## v6.0.0-preview.5.42.10
+- appVersion 更新；首頁重新整理進場、配置器直接載入、Hover、樓層清單獨立捲動、延長線配色。
+
+## v6.0.0-preview.5.42.9
+- appVersion 更新；首頁先判斷啟動目的地，返回時先設定進場動畫再顯示，重新整理不播放離場動畫。
+
+## v6.0.0-preview.5.42.8
+- appVersion 更新；統一主題與日夜模式、清透 Light、首頁進出場與主題漸變、鏡頭連動軌跡球。
+
+## v6.0.0-preview.5.42.7
+- 共用 Theme 事件、設定與樓層 Dialog 玻璃色調、首頁樓層資訊色塊及設定圖示修正。 appVersion 更新。
+
+## v6.0.0-preview.5.42.6
+- Shared sliding choices, restored theme settings and trackball grid, floor information badges and panel contrast. Updated export appVersion.
+
+## v6.0.0-preview.5.42.5
+
+- appVersion 更新；首頁共用設定、主題選擇器、縮圖反差、拖曳毛玻璃及場景 HUD 對比修正。
+
+## v6.0.0-preview.5.42.4
+
+- Theme, floor overlay, import format/appVersion, device settings and lighting updates.
+
+## v6.0.0-preview.5.42.3
+- appVersion: dual-column device workspace, diagram selection, pending rotation, visual laptop port editor.
+
+## v6.0.0-preview.5.42.2
+- appVersion: device workspace settings, two-column list, transparent thumbnail capture, routing adjustments and laptop port configuration.
+
+## v6.0.0-preview.5.42.1
+- 首屏配色、座位放置預覽、SVG 避障接線與取消操作；appVersion 更新。
+
+## v6.0.0-preview.5.42.0
+- appVersion: interim dual-mode workspace and facade day/night blend repair. Device settings and USB models pending.
+
+## v6.0.0-preview.5.41.5
+- appVersion: compact wiring, custom names, surface toggles, visible outlet choices.
+
+## P5.41.4
+- appVersion 6.0.0-preview.5.41.4: selectable wall sockets, shared supply mapping, matching plug colors, switch layout and view toolbar.
+
+## v6.0.0-preview.5.41.3
+
+- appVersion: integrated wall outlet controls, night wiring contrast, compact labels.
+
+## v6.0.0-preview.5.41.2
+- appVersion：接線面板依參考圖重排，桌上桌下、直角接線、獨立與總開關外觀。
+
+## v6.0.0-preview.5.41.1
+- appVersion：視覺化接線、實際電盒插孔、延長線線色。
+
+## v6.0.0-preview.5.41
+- appVersion 更新；六種桌面用品 GLB 化，紙箱保留活動節點；近距離資源接入，簡化資源待通用 LOD 接管。
+
+## v6.0.0-preview.5.40
+- appVersion 更新；預建三種模型 LOD，椅子優先使用預建資源，保留 runtime 備援。
+
+## v6.0.0-preview.5.39
+- 共用 GLB 資源載入、LOD fallback 與選級基礎；appVersion 更新。
+
 ## v6.0.0-preview.5.38.5
 - appVersion 更新；三種隔板共用120mm上下留白；凸點依板面厚度定位並更新實例包圍盒；電盒不變。
 

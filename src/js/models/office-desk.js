@@ -47,8 +47,8 @@ export function deskFactory(T){
  const portTypes=spec.outletTypes??['blank','power','blank','blank'];
  for(const [i,x] of [-.43,-.16,.16,.43].entries()){
  const type=portTypes[i];box(outlets,x,outletY,outletBoxFront+.004,.151,.065,.009,type==='blank'?0xdedfd9:white);
- if(type==='power')for(const offset of outletOffsets){const socket=new T.Group();socket.position.set(x+offset,outletY,outletZ+.001);socket.rotation.z=Math.PI/2;outlets.add(socket);for(const [dx,dy,w,h] of [[-.008,.006,.004,.012],[.008,.006,.004,.012],[0,-.011,.007,.007]])box(socket,dx,dy,0,w,h,.001,0x42494b);}
- else if(type==='network'||type==='phone')box(outlets,x,outletY,outletZ+.001,.023,.021,.002,0x42494b);
+ if(type==='power')for(const offset of outletOffsets){const socket=new T.Group();socket.position.set(x+offset,outletY,outletZ+.001);socket.userData.wallSlot=i;socket.userData.wallSocket=outletOffsets.indexOf(offset);socket.rotation.z=Math.PI/2;outlets.add(socket);for(const [dx,dy,w,h] of [[-.008,.006,.004,.012],[.008,.006,.004,.012],[0,-.011,.007,.007]])box(socket,dx,dy,0,w,h,.001,0x42494b);}
+ else if(type==='network'||type==='phone'){const w=type==='network'?.027:.020;box(outlets,x,outletY,outletZ+.001,w,.024,.003,type==='network'?0x3277b8:0xb4b7b9);box(outlets,x,outletY,outletZ+.003,w-.006,.016,.002,0x343a40);for(let j=0;j<(type==='network'?8:4);j++)box(outlets,x-w/2+.005+j*(w-.010)/(type==='network'?7:3),outletY+.004,outletZ+.005,.001,.006,.001,0xc8ad68);}
  }
  root.userData.deskBatch=true;root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry===geometry&&!o.material.transparent&&!o.userData.action)o.userData.deskFixedBox=o.material.uuid;});
  const cab=createCabinet(T);cab.position.set(s*.137,0,.445);root.add(cab);

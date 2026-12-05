@@ -77,3 +77,61 @@ body #project-home #project-import{display:flex;align-items:center;justify-conte
 
 /* P5.25: one outer radius, intrinsic-width choice bar */
 body #project-home .home-filter{display:flex;min-width:0;gap:8px}body #project-home .home-filter .home-search{flex:1 1 0;min-width:0}body #project-home .adaptive-choice{flex:0 0 auto;width:auto;max-width:100%}body #project-home .adaptive-bar{width:max-content;max-width:100%}body #project-home .adaptive-choice .adaptive-bar button{border:0;border-radius:0;box-shadow:none;margin:0;min-width:42px;flex:none;background:var(--ui-control);color:var(--ui-ink)}body #project-home .adaptive-choice .adaptive-bar button+button{border-left:1px solid var(--ui-border)}body #project-home .adaptive-choice .adaptive-bar button[aria-pressed="true"]{background:#2864c5;color:#fff}body #project-home .adaptive-choice .adaptive-menu button[aria-pressed="true"]{background:#2864c5;color:#fff}
+#project-home .home-sidebar{position:sticky}#project-home #home-settings{position:absolute;right:12px;top:12px;z-index:2;font-size:22px;line-height:1;background:transparent;border:0;color:var(--ui-ink)}#project-home .home-theme{margin-top:auto;display:flex;gap:0}#project-home .home-theme button{flex:1}#project-home #project-version{margin-top:0}body #project-home button[aria-pressed=true],body #project-home button[aria-pressed=true] svg{color:#fff!important}body #project-home button[aria-pressed=true]{background:#2468b9!important}body #home-drop{z-index:2147483000;position:fixed;inset:0;isolation:isolate}body #home-drop>div{color:var(--ui-ink);background:var(--ui-surface);position:relative;z-index:1}body #project-home .home-preview{overflow:hidden;border-radius:10px;background:var(--ui-raised)}body #project-home .home-preview img{background:transparent}.home-floor-overlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:16px;overflow:auto;transform:translateY(101%);transition:transform .25s ease;background:color-mix(in srgb,var(--ui-surface) 70%,transparent);backdrop-filter:blur(6px);color:var(--ui-ink);text-align:left}.home-preview:hover .home-floor-overlay,.home-open:focus-visible .home-floor-overlay{transform:translateY(0)}.home-floor-line{display:block;padding:8px;border-radius:6px;font-size:13px}.home-floor-line.current{background:color-mix(in srgb,var(--ui-accent) 20%,transparent)}.home-settings-dialog{background:var(--ui-surface);color:var(--ui-ink);border:1px solid var(--ui-border);border-radius:14px;padding:24px}.home-settings-dialog button[aria-pressed=true]{background:var(--ui-primary);color:white}@media(max-width:767px){#project-home #home-settings{position:fixed;top:8px;right:8px}#project-home .home-theme{margin-top:0}}
+/* P5.42.5: home-only controls and contrast against the thumbnail. */
+body #project-home #home-settings{display:grid;place-items:center;width:38px;height:38px;padding:8px;background:transparent;border:0;box-shadow:none;color:var(--ui-ink)}
+#home-settings svg{width:23px;height:23px;display:block}
+body #project-home .home-theme{display:flex;gap:3px;padding:5px;border:1px solid var(--ui-border);border-radius:13px;background:transparent;box-sizing:border-box;min-width:0}
+body #project-home .home-theme button{display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border:0;border-radius:9px;background:transparent!important;color:var(--ui-ink)!important;box-shadow:none;font-size:13px;line-height:1.2}
+body #project-home .home-theme button svg{width:20px;height:20px;color:inherit!important}
+body #project-home .home-theme button[aria-pressed=true]{background:var(--ui-selected)!important;color:var(--ui-ink)!important}
+body #project-home .home-theme button[aria-pressed=true] svg{color:inherit!important}
+body #project-home .home-floor-overlay{background:rgba(24,43,60,.70);color:#fff;backdrop-filter:blur(3px)}
+body.night-theme #project-home .home-floor-overlay{background:rgba(245,249,252,.76);color:#20394d}
+body #project-home .home-floor-overlay .home-floor-line.current{background:rgba(90,170,215,.32)}
+body #home-drop>div{background:color-mix(in srgb,var(--ui-surface) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body #project-home .home-floor-overlay .home-floor-line{display:flex;align-items:center;gap:10px;padding:8px 0;border-radius:0;background:none!important;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent)}
+.home-floor-badge{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:7px;background:#81939f;color:white;font-size:16px}.home-floor-line.current .home-floor-badge{background:#1597b7}.home-floor-line>span{display:grid;gap:3px}.home-floor-line small{font-size:12px}.home-floor-line strong{font-weight:500}
+body #project-home .home-theme.sliding-choice button[aria-pressed=true]{background:transparent!important;color:var(--ui-ink)!important}
+
+/* P5.42.7: informational floor badges, not selectable rows. */
+body #project-home .home-preview .home-floor-overlay{background:rgba(24,43,60,.66);color:#fff;backdrop-filter:blur(3px)}
+body.night-theme #project-home .home-preview .home-floor-overlay{background:rgba(166,187,202,.66);color:#142e42}
+body #project-home .home-preview .home-floor-overlay .home-floor-line{display:flex!important;align-items:center;gap:10px;padding:8px 0;background:transparent!important;border-radius:0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body #project-home .home-floor-overlay .home-floor-badge{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:7px;background:#647d90;color:white;font-size:16px}
+body #project-home .home-floor-overlay .current .home-floor-badge{background:#1597b7;color:white}
+body #project-home .home-floor-overlay .home-floor-line>span{display:grid;gap:3px}
+body #project-home .home-floor-overlay .home-floor-line strong{font-size:13px;font-weight:500}
+/* P5.42.9: informational overlay and directional home transitions. */
+body #project-home .home-preview .home-floor-overlay,body.night-theme #project-home .home-preview .home-floor-overlay{background:rgba(18,36,53,.76);color:#f5f9ff;backdrop-filter:blur(2px)}
+body #project-home .home-preview .home-floor-overlay .home-floor-line.current{background:transparent!important}
+@keyframes home-left-in{from{transform:translateX(-105%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes home-top-in{from{transform:translateY(-110%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes home-bounce-in{0%{opacity:0;scale:.86}65%{opacity:1;scale:1.035}100%{opacity:1;scale:1}}
+@keyframes home-left-out{to{transform:translateX(-110%);opacity:0}}
+@keyframes home-top-out{to{transform:translateY(-110%);opacity:0}}
+@keyframes home-card-out{to{opacity:0;scale:.96}}
+#project-home.home-entering .home-sidebar{animation:home-left-in .35s ease-out both}
+#project-home.home-entering .home-library>header{animation:home-top-in .35s ease-out both}
+#project-home.home-entering :is(.home-actions button,.home-templates button,.home-record){animation:home-bounce-in .4s ease-out both;animation-delay:calc(.18s + var(--entry-index,0)*60ms)}
+#project-home.home-entering :is(.home-actions,.home-templates) button:nth-child(2){--entry-index:1}
+#project-home.home-leaving{pointer-events:none}
+#project-home.home-leaving .home-sidebar{animation:home-left-out .35s ease-in both}
+#project-home.home-leaving .home-library>header{animation:home-top-out .35s ease-in both}
+#project-home.home-leaving .home-record{animation:home-card-out .3s ease-in both}
+@media(prefers-reduced-motion:reduce){#project-home:is(.home-entering,.home-leaving) *{animation:none!important}}
+body.theme-ready #project-home .home-floor-overlay{transition:transform .25s ease,background-color .35s ease,color .35s ease}
+@media(max-width:767.98px){#project-home.home-entering :is(.home-brand,.home-actions,.home-templates,.home-theme){animation:home-left-in .35s ease-out both}#project-home.home-leaving :is(.home-brand,.home-actions,.home-templates,.home-theme){animation:home-left-out .35s ease-in both}}
+/* P5.42.10: scrollable preview separate from the open action. */
+body #project-home .home-open-info{display:grid;gap:6px;text-align:left;justify-items:start;width:100%;min-width:0;padding:0 7px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ui-ink);font:inherit;border-radius:8px}
+body #project-home .home-preview .home-floor-overlay{overflow:hidden;cursor:default;transition:transform .25s ease,background-color .35s ease,color .35s ease}
+.home-floor-overlay>strong{flex:none}.home-floor-list{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#7893a7 transparent;touch-action:pan-y;gap:4px}.home-floor-list>.home-floor-line{flex:none}.home-preview:focus-within .home-floor-overlay{transform:translateY(0)}
+body #project-home .home-open-info:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+body #project-home #project-version{border:1px solid transparent!important;border-radius:8px;outline:none}body #project-home #project-version:focus-visible{outline:2px solid var(--ui-accent)}
+@media(hover:hover){body #project-home :is(#home-settings,#project-version,.home-actions button,.home-templates button,.home-menu button,.home-open-info):not(:disabled):hover,body #project-home .sliding-choice>button:not([aria-pressed=true]):hover{background:var(--ui-hover)!important}body #project-home #project-create:hover{background:color-mix(in srgb,var(--ui-primary) 82%,white)!important}body #project-home .home-search:hover{border-color:var(--ui-accent)}body #project-home .home-theme.sliding-choice>button:not([aria-pressed=true]):hover,body #project-home .adaptive-choice .adaptive-bar.sliding-choice>button:not([aria-pressed=true]):hover{background:var(--ui-hover)!important}}
+@media(max-width:767.98px){body #project-home .home-open-info{grid-column:2;grid-row:1;padding:4px 32px 28px 0}}
+body #project-home[hidden]{display:none!important}
+body #project-home .home-open-info{height:auto;white-space:normal;align-content:start}
+body #project-home .home-floor-list:focus-visible{outline:1px solid #a9c8df;outline-offset:-1px}
+body #project-home .home-preview .home-floor-overlay{padding:12px;gap:6px}
+@media(max-width:767.98px){body #project-home .home-open>.home-preview{grid-column:1;grid-row:1/3;align-self:center}}

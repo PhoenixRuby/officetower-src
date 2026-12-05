@@ -70,13 +70,13 @@ export function officeLighting(T, scene, renderer) {
     m.customProgramCacheKey=()=>key+'|office-local-fill|'+(m.userData.officeCeilingTile?'tile':m.userData.officeCurtain||m.userData.officeCeilingFixture?'fixed':'surface');
     m.needsUpdate=true;
   }
-  const originalMaterials=new WeakMap();
+  const originalMaterials=new WeakMap();const moodMaterials=new Set();
   function interiorMood(root) {
     root.traverse(object=>{
       if(!object.isMesh)return;
       for(const m of Array.isArray(object.material)?object.material:[object.material]){
         if(!m || m.transparent)continue;
-        if(m.userData?.officeChairChrome){
+        moodMaterials.add(m);if(m.userData?.officeChairChrome){
           m.color.setScalar(nightMood?(lightsOff?.12:.72):1);
           continue;
         } // Keep glass reflections.
@@ -108,7 +108,7 @@ export function officeLighting(T, scene, renderer) {
     const scope={officeFill:{value:off?0:night?.85:.24},furnitureFill:{value:off?0:night?1.35:.22},ceilingFill:{value:night?(off?0:1.15):(off?1.65:2.45)},lampBounds:{value:new T.Vector4(x0,z0,w,d)},lampTexture:{value:texture}};
     const clones=new Map(),originals=new Map();
     function material(m){if(!m?.isMeshStandardMaterial||m.transparent)return m;if(!clones.has(m)){const n=m.clone();if(night){n.envMapIntensity=0;n.fog=false;}if(n.userData.officeChairChrome)n.color.setScalar(night?(off?.12:.72):1);else if(!n.userData.officeExteriorFrame)localFill(n,scope);clones.set(m,n);}return clones.get(m);}
-    return {blend(t){scope.officeFill.value=off?0:.24+.61*t;scope.furnitureFill.value=off?0:.22+1.13*t;scope.ceilingFill.value=off?1.65*(1-t):2.45-1.3*t},bindFloor(m){Object.assign(m.uniforms,{officeFill:scope.officeFill,lampBounds:scope.lampBounds,lampTexture:scope.lampTexture})},register(root){root.traverse(o=>{if(o.isMesh){originals.set(o,o.material);o.material=Array.isArray(o.material)?o.material.map(material):material(o.material);o.receiveShadow=true;}})},dispose(){for(const [o,m] of originals)o.material=m;texture.dispose();for(const m of clones.values())m.dispose()}};
+    return {blend(t){for(const [m,n] of clones){n.envMapIntensity=t>=.5?0:m.envMapIntensity;const fog=t>=.5?false:m.fog;if(n.fog!==fog){n.fog=fog;n.needsUpdate=true}if(n.userData.officeChairChrome)n.color.setScalar(t>=.5?(off?.12:.72):1)}scope.officeFill.value=off?0:.24+.61*t;scope.furnitureFill.value=off?0:.22+1.13*t;scope.ceilingFill.value=off?1.65*(1-t):2.45-1.3*t},bindFloor(m){Object.assign(m.uniforms,{officeFill:scope.officeFill,lampBounds:scope.lampBounds,lampTexture:scope.lampTexture})},register(root){root.traverse(o=>{if(o.isMesh){originals.set(o,o.material);o.material=Array.isArray(o.material)?o.material.map(material):material(o.material);o.receiveShadow=true;}})},dispose(){for(const [o,m] of originals)o.material=m;texture.dispose();for(const m of clones.values())m.dispose()}};
   }
-  return {blend(t){hemi.intensity=1.45-1.27*t;ambient.intensity=.4-.34*t;officeFill.value=lightsOff?0:.24+.61*t;furnitureFill.value=lightsOff?0:.22+1.13*t;ceilingFill.value=lightsOff?1.65*(1-t):2.45-1.3*t;light.intensity=2.2-1.95*t;light.color.setHex(0xfffbf4).lerp(new T.Color(0xe8efff),t)},exteriorScope,setLamps,bindFloor,fit, register, interiorMood, invalidate, setMood(night,off){nightMood=night;lightsOff=off;hemi.intensity=night?.18:1.45;ambient.intensity=night?.06:.4;officeFill.value=off?0:night?.85:.24;furnitureFill.value=off?0:night?1.35:.22;ceilingFill.value=night?(off?0:1.15):(off?1.65:2.45);light.intensity=night?.25:2.2;light.color.set(night?0xe8efff:0xfffbf4);invalidate()}};
+  return {blend(t){const next=t>=.5;if(next!==nightMood){nightMood=next;for(const m of moodMaterials){if(m.userData?.officeChairChrome){m.color.setScalar(next?(lightsOff?.12:.72):1);continue}const original=originalMaterials.get(m);if(!original)continue;if(m.isMeshStandardMaterial)m.envMapIntensity=next?0:original.envMapIntensity;const fog=next?false:original.fog;if(m.fog!==fog){m.fog=fog;m.needsUpdate=true}}}hemi.intensity=1.45-1.27*t;ambient.intensity=.4-.34*t;officeFill.value=lightsOff?0:.24+.61*t;furnitureFill.value=lightsOff?0:.22+1.13*t;ceilingFill.value=lightsOff?1.65*(1-t):2.45-1.3*t;light.intensity=2.2-1.95*t;light.color.setHex(0xfffbf4).lerp(new T.Color(0xe8efff),t)},exteriorScope,setLamps,bindFloor,fit, register, interiorMood, invalidate, setMood(night,off){moodMaterials.clear();nightMood=night;lightsOff=off;hemi.intensity=night?.18:1.45;ambient.intensity=night?.06:.4;officeFill.value=off?0:night?.85:.24;furnitureFill.value=off?0:night?1.35:.22;ceilingFill.value=night?(off?0:1.15):(off?1.65:2.45);light.intensity=night?.25:2.2;light.color.set(night?0xe8efff:0xfffbf4);invalidate()}};
 }

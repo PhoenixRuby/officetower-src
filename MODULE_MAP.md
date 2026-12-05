@@ -118,3 +118,5 @@ P5.33：core/shader-prewarm.js 管理一般及轉場材質候選、每批最多 
 
 
 P5.38: scripts/validate-models.mjs → MODEL-METRICS.json；MODEL-SPEC.md / MODEL-MIGRATION.md。
+
+P5.42.7: shared theme controller src/js/layout/ui-theme.js; tinted dialog tokens in theme.css; floor info styles in home-page.css.
