@@ -14,3 +14,6 @@ scripts/model-build-list.mjs 顯式列出 source 與 dependencies（含所有傳
 P4：cabinet 使用命名 drawer_1~3、front/handle 節點，建置快取與 fileSorter 相同；部署 GLB URL 由生成的 model-versions.js 提供內容 Hash。模型原始碼不部署。
 
 P5：辦公椅 src/js/models/chair/{model,index,materials,behavior,state}.js；GLB 幾何/UV/命名節點及 extras，原布料 DataTexture、透明網布及 Matcap 由 materials.js 還原，GLB 單獨檢視不等於最終材質。座高、頭枕、腳輪沿用原行為；seat_anchor 隨座高，approach_anchor 朝 -Z；人物坐下與起身尚未實作。沿用現有 LOD，瀏覽器/GPU 待驗證。
+
+
+P5.38 新資源規範見 MODEL-SPEC.md；manifest schema 為草案，建置已接入 GLB 子集驗證。

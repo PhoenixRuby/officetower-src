@@ -1,6 +1,6 @@
 import * as T from '../../../vendor/three.module.js';
 import {chairMaterials} from './materials.js';
-export function buildChair(T) {
+export function buildChair(T, quality=0) {
   const chair = new T.Group();
   const {white,black,chrome,fabric,binding,net,hubColor}=chairMaterials(T);
   function mesh(name,geometry,material,x=0,y=0,z=0) {
@@ -20,8 +20,8 @@ export function buildChair(T) {
     shape.lineTo(-a+r,b); shape.quadraticCurveTo(-a,b,-a,b-r);
     shape.lineTo(-a,-b+r); shape.quadraticCurveTo(-a,-b,-a+r,-b);
     const core=d-2*bevel;
-    const extruded = new T.ExtrudeGeometry(shape,{depth:core,steps:1,curveSegments:5,
-      bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:3});
+    const extruded = new T.ExtrudeGeometry(shape,{depth:core,steps:1,curveSegments:quality===2?1:quality===1?2:5,
+      bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:quality?1:3});
     extruded.translate(0,0,-core/2);
     const geometry = new T.BufferGeometry().copy(extruded);
     extruded.dispose();
@@ -32,7 +32,7 @@ export function buildChair(T) {
 
   function rail(name, material, points, width, thickness, closed=false) {
     const curve = new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)),closed);
-    const sections = Math.max(8,points.length*4), sides=8;
+    const sections = Math.max(quality===2?3:quality===1?5:8,points.length*(quality===2?1:quality===1?2:4)), sides=quality===2?4:quality===1?6:8;
     const vertices=[], normals=[], indices=[];
     const rings=sections+(closed?0:1);
     for(let j=0;j<rings;j++){
@@ -82,7 +82,7 @@ export function buildChair(T) {
     const x=u*backWidth(t);
     return [x,.51+.557*t+.042*u*u*(1-t)**3+.008*u*u,backDepth(x,t)+offset];
   };
-  const positions=[], uv=[], faces=[], span=18, rise=24;
+  const positions=[], uv=[], faces=[], span=quality===2?4:quality===1?8:18, rise=quality===2?6:quality===1?12:24;
   for(let j=0;j<=rise;j++) for(let i=0;i<=span;i++){
     const t=j/rise, u=2*i/span-1;
     const cornerTrim=.045*Math.max(0,1-Math.min(t,1-t)/.045);
@@ -110,7 +110,7 @@ export function buildChair(T) {
   rail('closed navy mesh binding',binding,perimeter.map(([u,t])=>backPoint(u,t,-.014)),.019,.016,true);
   rail('lower support arch',white,[backPoint(-.93,.019,.016),[-.16,.519,.246],[-.13,.479,.267],[0,.447,.285],
     [.13,.479,.267],[.16,.519,.246],backPoint(.93,.019,.016)],.026,.031);
-  for(const [t,drop] of [[.235,.014],[.274,.018],[.314,.02],[.354,.013]]) {
+  for(const [t,drop] of (quality===2?[]:[[.235,.014],[.274,.018],[.314,.02],[.354,.013]])) {
     const band=acrossBack(t,.019).map(([x,y,z])=>[x,y-drop*(1-(x/.207)**2),z]);
     rail('curved lumbar slat',white,band,.016,.012);
   }
@@ -142,10 +142,10 @@ export function buildChair(T) {
   mesh('height cylinder',new T.CylinderGeometry(.030,.033,.210,16),chrome,0,.186,0);
   mesh('telescoping piston',new T.CylinderGeometry(.018,.018,1,16),chrome);
   mesh('base hub',new T.CylinderGeometry(.048,.047,.052,14),chrome,0,.085,0);
-  const wheel=new T.CylinderGeometry(.031,.031,.021,16);
+  const wheel=new T.CylinderGeometry(.031,.031,.021,quality?6:16);
   wheel.rotateZ(Math.PI/2);
-  const hub=new T.SphereGeometry(.016,10,8);
-  const cap=new T.CircleGeometry(.019,16);
+  const hub=new T.SphereGeometry(.016,quality?6:10,quality?4:8);
+  const cap=new T.CircleGeometry(.019,quality?6:16);
 
   for(let i=0;i<5;i++){
     const angle=2*Math.PI*i/5, x=Math.sin(angle), z=Math.cos(angle);

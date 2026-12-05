@@ -113,3 +113,8 @@ P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步�
 P5.30：app.js selectView(target) 統一四個觀看模式按鈕；mode() 保留原轉場與初始化流程。
 
 P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。
+
+P5.33：core/shader-prewarm.js 管理一般及轉場材質候選、每批最多 4 次提交／6ms 軟預算、128 節點；場景重建取消，模式切換與實際 Program 增量觸發。Three.js 原生快取決定實際 GLSL key；HDR source 另提交。GPU 完成、陰影深度及特殊 pass 組合仍待實測，單次 driver 呼叫可能超出預算。轉場首幀提交後使用未截斷時間，物理 dt 不變。
+
+
+P5.38: scripts/validate-models.mjs → MODEL-METRICS.json；MODEL-SPEC.md / MODEL-MIGRATION.md。

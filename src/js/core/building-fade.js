@@ -10,7 +10,7 @@ void main(){
 `;
 export function injectCoverage(source){return source.replace(/void\s+main\s*\(\s*(?:void)?\s*\)\s*\{/,mask);}
 export function buildingFade(T){
- const objects=new Map(), variants=new Map(), depths=new Map();
+ const objects=new Map(); let variants=new Map(), depths=new Map(), retired=null;
  let hits=0, misses=0;
  function variant(original,channel){
   let channels=variants.get(original);if(!channels)variants.set(original,channels=new Map());
@@ -33,8 +33,16 @@ export function buildingFade(T){
  }
  function restore(){for(const [o,e] of objects){o.material=e.original;o.customDepthMaterial=e.depth;}objects.clear();}
  // Keep compiled variants across view changes, but release them before scene rebuild.
- function clear(){restore();for(const channels of variants.values())for(const v of channels.values())v.material.dispose();variants.clear();for(const depth of depths.values())depth.dispose();depths.clear();}
+ function release(vs,ds){for(const channels of vs.values())for(const v of channels.values())v.material.dispose();for(const depth of ds.values())depth.dispose();}
+ function releaseRetired(){if(!retired)return false;release(retired.variants,retired.depths);retired=null;return true;}
+ // Keep old compiled coverage programs alive until the replacement scene has rendered.
+ // Never reuse clones of disposed originals; uniforms/textures may be floor-specific.
+ function rotate(){restore();releaseRetired();retired={variants,depths};variants=new Map();depths=new Map();}
+ function clear(){restore();releaseRetired();release(variants,depths);variants.clear();depths.clear();}
  // Collect representative actual meshes, without changing the live scene between batches.
+ function* candidates(roots){
+  for(const [root,channel] of roots){const stack=[root];while(stack.length){const o=stack.pop();if(!o)continue;for(const child of o.children||[])stack.push(child);if(!(o.isMesh||o.isLine)||!o.material){yield null;continue;}for(const original of Array.isArray(o.material)?o.material:[o.material])yield {object:o,material:variant(original,channel).material};}}
+ }
  function prepare(roots){const jobs=[],seen=new Map();for(const [root,channel] of roots){root?.traverse(o=>{if(!(o.isMesh||o.isLine)||!o.material)return;const list=Array.isArray(o.material)?o.material:[o.material];for(const original of list){const v=variant(original,channel).material;const key=[o.type,!!o.isInstancedMesh,!!o.isSkinnedMesh,!!o.geometry?.attributes?.color,!!o.geometry?.attributes?.uv1,!!o.geometry?.attributes?.tangent,!!o.geometry?.morphAttributes?.position,o.receiveShadow].join('|');let keys=seen.get(v);if(!keys)seen.set(v,keys=new Set());if(!keys.has(key)){keys.add(key);jobs.push({object:o,material:v});}}});}return jobs;}
- return {apply,restore,clear,prepare,stats:()=>({hits,misses,variants:[...variants.values()].reduce((n,m)=>n+m.size,0)})};
+ return {apply,restore,clear,rotate,releaseRetired,hasRetired:()=>!!retired,prepare,candidates,stats:()=>({hits,misses,retiredVariants:retired?[...retired.variants.values()].reduce((n,m)=>n+m.size,0):0,variants:[...variants.values()].reduce((n,m)=>n+m.size,0)})};
 }

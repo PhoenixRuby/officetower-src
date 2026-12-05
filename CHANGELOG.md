@@ -1,3 +1,45 @@
+## v6.0.0-preview.5.38.5
+- appVersion 更新；三種隔板共用120mm上下留白；凸點依板面厚度定位並更新實例包圍盒；電盒不變。
+
+## v6.0.0-preview.5.38.4
+- appVersion 更新；電盒深度100mm、高度105mm不變、水平頂面；插座及接線同步移動；凸點上下留白160mm、突出深度調整。
+
+## v6.0.0-preview.5.38.3
+- 隔板凸點依板型分布、上下對稱留白、共用微凸斜邊幾何；appVersion 更新。
+
+## v6.0.0-preview.5.38.2
+- 隔板凸點每排短4、長16、背25；上下各兩排、雙面實例化；修正飾條端蓋重疊及桌板前緣。appVersion 更新。
+
+## v6.0.0-preview.5.38.1
+- 桌板拼接縫 1mm、側桌邊緣微縮；下隔板頂面與桌面分離，保留批次渲染。appVersion 更新。
+
+## v6.0.0-preview.5.38
+- GLB 資源及效能規範、建置驗證與 metrics；保留 P5.37 runtime，appVersion 更新。
+
+## v6.0.0-preview.5.37
+- 固定桌體同材質箱形零件採渲染期 InstancedMesh，遠距離省略裝飾點；保留原始物件與透明玻璃。appVersion 更新。
+
+## v6.0.0-preview.5.36.1
+- 保留部署版 chair/model.js，供執行期 LOD 使用。
+
+## v6.0.0-preview.5.36
+- 辦公椅中遠距離共享低多邊形材質批次代理，保留頭枕、座高及原始互動；新增 chairMedium、chairFar、chairSavedMeshes、chairSavedTriangles。appVersion 更新。
+
+## v6.0.0-preview.5.35
+- 遠距離三層櫃單一渲染代理，24/32px 遲滯；近距離及開啟抽屜保留原模型。新增代理與節省 Mesh 診斷。尚未實作遮擋剔除。
+
+## v6.0.0-preview.5.34
+- 通用家具投影 LOD：依相機深度及 zoom 調整，遠距細節門檻 6px、中距 3px；轉場期間其他樓層也更新。靜態外樓層家具群組視錐剔除，保留陰影投射群組，渲染後恢復可見性。新增 culledRoots、culledMeshes、shadowProtected 診斷。appVersion 更新。
+
+## v6.0.0-preview.5.33.2
+- 跨樓層重建保留上一代 coverage 材質及其 Shader Program 引用，待新場景完成轉場並渲染後釋放；不共用已失效材質。新增保留／釋放診斷。完整重建暫保留。appVersion 更新。
+
+## v6.0.0-preview.5.33.1
+- 跨樓層同步後仍啟動外觀／全景轉場；單幀動畫進度最多 120ms，保留 600ms 目標。新增樓層同步、重建原因及轉場幀數診斷。完整重建及資源釋放暫保留，避免引用已釋放材質。 appVersion 更新。
+
+## v6.0.0-preview.5.33
+- 場景衍生 Shader 候選分批提交、日夜 HDR target、實際渲染 Program 增量診斷；轉場採首幀提交後的實際時間，物理 dt 不變。appVersion 更新。
+
 ## v6.0.0-preview.5.32
 - 轉場材質閒置分批預熱，新增效能診斷事件及陰影統計；保留原動畫。 appVersion 更新。
 

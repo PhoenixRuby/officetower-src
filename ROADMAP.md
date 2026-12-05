@@ -2,6 +2,10 @@
 
 | 功能名稱 | TODO | In Progress | Done | Pause | Blocked | Pending Approval | Cancel |
 |---|---|---|---|---|---|---|---|
+| P5.33 Shader 動態預熱與轉場 |  | | | | | ✓ | |
+| P5.34–37 階段效能優化 | | | | | | ✓ | |
+| P5.38 GLB 規範及驗證 | | | | | | ✓ | |
+| P5.39–50 模型資源化及通用優化（見 MODEL-MIGRATION.md） | ✓ | | | | | | |
 | P5.20 載入視窗字級及主題進度條 | | | | | | ✓ | |
 | P5.19 大樓設定版型 | | | | | | ✓ | |
 | P5.19 電梯井與樓梯間工具 | | | | | | ✓ | |
@@ -83,3 +87,5 @@ P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步�
 P5.29 轉場：Done（使用者驗收）。P5.30 觀看模式單選：Pending Approval；辦公桌 GLB 遷移延後。
 
 P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。
+
+P5.34: 通用投影 LOD 與保守視錐剔除；P5.35 辦公桌模型合併，P5.36 影印機，P5.37 碎紙機，P5.38 陰影，P5.39 整體驗證。牆壁遮擋剔除待獨立驗證。

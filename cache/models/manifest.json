@@ -12,8 +12,8 @@
       "path": "js/models/cabinet/model.glb"
     },
     "chair": {
-      "hash": "898fe9ab009dbf900013c48e900d6c1c2ff04fab51f1daf6466ed15780ab7d12",
-      "outputHash": "75dc9dad0327a90a651ec570a170b25d9dc5f9fbd2c963b502338b3980a0a6ec",
+      "hash": "3014464d609d8d3079784120d1a063c8c6800f44db9254b35a764b27e03e8a77",
+      "outputHash": "364f28ef843c6cbaac9de2937557da851fc155cc2629ea19660df6ed9bbdca5d",
       "path": "js/models/chair/model.glb"
     }
   }

@@ -40,3 +40,11 @@ P5.10 實測 13.896 秒、5 幀、平均 CPU 25.9ms、5 次 Resize 各一次 set
 P5.29：core/building-fade.js 管理暫時材質與像素覆蓋，app.js 同步屋頂、樓層與陰影；600ms 期間更新陰影，結束恢復原材質。Pending Approval。
 
 P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。
+
+P5.33：core/shader-prewarm.js 管理一般及轉場材質候選、每批最多 4 次提交／6ms 軟預算、128 節點；場景重建取消，模式切換與實際 Program 增量觸發。Three.js 原生快取決定實際 GLSL key；HDR source 另提交。GPU 完成、陰影深度及特殊 pass 組合仍待實測，單次 driver 呼叫可能超出預算。轉場首幀提交後使用未截斷時間，物理 dt 不變。
+
+## P5.33.2
+Retain previous coverage program references through the replacement transition; release after the first non-transition render. Full scene rebuild remains. Browser GPU verification pending.
+
+### P5.36
+Chair proxies: medium 100px / far 45px with hysteresis (115/55px exit, 38px medium-to-far). Shared material-batched geometry, original GLB retained; render-only substitution in overview, disabled during drag and walk/third-person. Logs count proxy chairs and estimated mesh/triangle savings before render passes. Real GPU and visual validation pending. No occlusion or shadow policy changes.

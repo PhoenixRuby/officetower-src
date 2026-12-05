@@ -68,3 +68,18 @@ P5.30：build 通過；回歸 42/52（新增 view-selection 通過，既有 10 �
 P5.31: build passed; regression 42/52 (10 existing failures); performance 3/3; building-fade test covers scoped names, variant reuse and disposal. Browser GLSL compilation and GPU performance pending.
 
 P5.32：轉場材質閒置分批提交（KHR_parallel_shader_compile；非 GPU 完成保證），效能 JSON 新增快取、轉場、重建、Shader 錯誤及陰影／非陰影呼叫。Pending Approval；瀏覽器待驗證。
+
+P5.33：Node 22.16.0；build 通過，GLB cache 3/3；回歸 42/52（既有 10 項失敗同 P5.29）；效能 3/3。新增分批、暫停、取消、候選去重、HDR target 復原、例外復原及未截斷轉場時間測試。未執行真實 WebGL/GPU；首次切換、Shader 完成及陰影／特殊 pass 覆蓋待使用者驗證。錄製請比較 shader-warmup-*、shader-render-growth、transition-end、initialCache.shaderWarmup 與首次渲染提交時間。
+
+## P5.33.1
+- 跨樓層同步後啟動轉場，首幀後計時；單幀進度上限 120ms（862ms 阻塞測試）。
+- 真實 GPU、跨樓層畫面與鏡頭連續性待基準筆電驗證。
+- 完整場景重建及快取釋放仍保留，後續另行優化。
+
+### P5.34
+- furniture-lod: static offscreen group culling, restoration, shadow protection and visible group checks.
+- Build and model cache 3/3; performance 3/3; regression 42/52 (same ten baseline failures). Browser/GPU visual verification pending.
+- Log samples: lod.culledRoots, culledMeshes, shadowProtected, hiddenMeshes, switches. Compare same viewport and camera path. No occlusion queries or new mesh assets in this release.
+
+## P5.37
+Render-only desk box instancing; original visibility restored after rendering. Existing divider dot instances omitted at far distance. Test: node tests/desk-batch.mjs. Browser GPU verification pending.
